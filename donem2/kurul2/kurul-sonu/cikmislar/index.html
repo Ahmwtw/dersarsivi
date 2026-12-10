@@ -85,6 +85,9 @@ h3{font-size:1rem;font-weight:500;color:var(--muted);margin:16px 0 0}
 .hint{font-size:.85rem;color:var(--muted)}
 .hide{display:none!important}
 .more{display:block;margin:16px auto}
+.lock{max-width:260px;margin:30vh auto 0;display:flex;flex-direction:column;align-items:center}
+.lock input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin:14px 0 8px;text-align:center}
+body.locked .ds-bar,body.locked .wrap,body.locked .bar{display:none!important}
 </style></head>
 <body>
 <nav class="ds-bar" aria-label="Konum"><span class="ds-home"><a href="../../../../">🏠 Ders Arşivi</a> › <a href="../../../">Dönem 2</a> › <a href="../../">Kurul 2</a> › Çıkmışlar</span>
@@ -156,8 +159,34 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 
 var D=[],BY={},$=function(i){return document.getElementById(i)};
-fetch('data.json').then(function(r){return r.json()}).then(function(d){d.forEach(function(q,i){q._i=i});d.sort(function(a,b){return (DERS.indexOf(a.d)-DERS.indexOf(b.d))||px(a.k)-px(b.k)||a.k.localeCompare(b.k,'tr')||a._i-b._i});D=d;d.forEach(function(q){BY[q.id]=q;if(FIRST&&q.k.indexOf('Programda yok')===0)S.offk[q.d+'|'+q.k]=1});if(FIRST)saveS();init()})
- .catch(function(){$('list').innerHTML='<p class="empty">Veri yüklenemedi. İnternet bağlantını kontrol et.</p>'});
+function loadData(){fetch('data.json').then(function(r){return r.json()}).then(function(d){d.forEach(function(q,i){q._i=i});d.sort(function(a,b){return (DERS.indexOf(a.d)-DERS.indexOf(b.d))||px(a.k)-px(b.k)||a.k.localeCompare(b.k,'tr')||a._i-b._i});D=d;d.forEach(function(q){BY[q.id]=q;if(FIRST&&q.k.indexOf('Programda yok')===0)S.offk[q.d+'|'+q.k]=1});if(FIRST)saveS();init()})
+ .catch(function(){$('list').innerHTML='<p class="empty">Veri yüklenemedi. İnternet bağlantını kontrol et.</p>'});}
+
+/* ---------- şifre (Kurul 1 haritasıyla aynı kod) ---------- */
+var KK='d2k1-harita-key',ENC=null,TTL=document.title;
+function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
+function decryptWith(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ENC.iv)},key,b64(ENC.ct));}
+function deriveKey(pw){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(base){return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(ENC.salt),iterations:ENC.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);});}
+function unlock(){document.body.classList.remove('locked');var l=$('lockapp');if(l)l.remove();document.title=TTL;loadData();}
+function lockScreen(){
+  document.body.classList.add('locked');document.title='​';
+  var a=document.createElement('div');a.id='lockapp';
+  a.innerHTML='<form id="lf" class="lock" autocomplete="off"><input id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Kod"><input id="rem" type="checkbox" checked aria-label="Hatırla" style="width:auto;margin:6px 0 0"></form>';
+  document.body.appendChild(a);
+  var pw=$('pw');pw.focus();
+  $('lf').addEventListener('submit',function(e){e.preventDefault();var v=pw.value.trim();if(!v)return;
+    deriveKey(v).then(function(key){return decryptWith(key).then(function(){
+      if($('rem').checked){crypto.subtle.exportKey('raw',key).then(function(r){try{localStorage.setItem(KK,btoa(String.fromCharCode.apply(null,new Uint8Array(r))));}catch(x){}});}
+      unlock();});}).catch(function(){pw.value='';pw.focus();});
+  });
+}
+function start(){
+  var saved=null;try{saved=localStorage.getItem(KK);}catch(e){}
+  if(!saved){lockScreen();return;}
+  crypto.subtle.importKey('raw',b64(saved),{name:'AES-GCM'},false,['decrypt']).then(decryptWith).then(unlock).catch(function(){try{localStorage.removeItem(KK);}catch(e){}lockScreen();});
+}
+document.body.classList.add('locked');
+fetch('../../../kurul1/kurul-sonu/harita/harita.enc.json?v='+Math.floor(Date.now()/36e5)).then(function(r){return r.json();}).then(function(e){ENC=e;start();}).catch(function(){});
 
 function on(q){return !S.off[q.d]&&!S.offk[q.d+'|'+q.k]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
