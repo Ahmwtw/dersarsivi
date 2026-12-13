@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yolak Şemaları · Nazlıturta</title>
+<meta name="theme-color" content="#3b6fe0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--bg:#fbfcfe;--fg:#1f2633;--muted:#5d6779;--line:#e3e7ef;--card:#fff;--soft:#f2f4f9;
+ --ok:#1f8a4c;--ok-soft:#e8f6ee;--no:#c8323c;--no-soft:#fdeeee;--sel:#2a5bd7;--sel-soft:#ebf0fd;
+ --key:#e09a00;--key-glow:rgba(240,170,0,.55);--cof:#8a37b8;--cof-soft:#f5ecfa;--pot:#e06a00;--pot-soft:#fff1e3;
+ --atp:#b86e00;--atp-soft:#fff4dc;--nadh:#2a5bd7;--nadh-soft:#ebf0fd;--nadph:#0f7f7a;--nadph-soft:#e4f5f4;--gas:#5d6779;--gas-soft:#eef0f4;
+ --tape:#f4d77a;--tape2:#efcb5c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--fg:#e6e9f0;--muted:#a2abbb;--line:#2a303c;--card:#181c25;--soft:#1f2430;
+ --ok:#6fd69a;--ok-soft:#16301f;--no:#ff8a8f;--no-soft:#3a1d21;--sel:#8eaeff;--sel-soft:#1a2440;
+ --key:#ffc23d;--key-glow:rgba(255,194,61,.45);--cof:#d29af2;--cof-soft:#2f1f3a;--pot:#ffa24d;--pot-soft:#3a2614;
+ --atp:#f5c45a;--atp-soft:#352b14;--nadh:#8eaeff;--nadh-soft:#1a2440;--nadph:#5fd3cb;--nadph-soft:#122f2e;--gas:#a2abbb;--gas-soft:#232833;
+ --tape:#8a7330;--tape2:#7a6528;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Lexend","Segoe UI",system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.5;
+ padding:0 max(14px,env(safe-area-inset-right,0px)) 110px max(14px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.ds-bar{background:var(--card);border-bottom:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));
+ margin:0 calc(-1*max(14px,env(safe-area-inset-right,0px))) 0 calc(-1*max(14px,env(safe-area-inset-left,0px)));font-size:15px}
+.ds-bar a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:600;margin:22px 0 4px;line-height:1.25}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+.lbl{font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}
+.row::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:500;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted))}
+.pill[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#exT[aria-pressed="true"],#exT2[aria-pressed="true"]{background:var(--no-soft);color:var(--no);border-color:var(--no)}
+.pill.add{border-style:dashed;color:var(--muted)}
+.pill.add b{color:var(--c);font-weight:600}
+.pill .n{font-size:.72rem;font-weight:600;background:var(--no);color:#fff;border-radius:999px;padding:0 6px;line-height:1.5}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px;gap:2px;flex:none}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:500;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.lay .pill[aria-pressed="false"]{background:repeating-linear-gradient(135deg,var(--tape) 0 6px,var(--tape2) 6px 12px);color:#4a3a00;border-color:var(--tape2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lay .pill[aria-pressed="false"]{color:#fff3c4}}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+
+/* summary */
+.oz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0 6px}
+.oz h3{margin:0 0 6px;font-size:1rem;font-weight:600;display:flex;gap:8px;align-items:center}
+.oz .eq{font-size:.9rem;background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0 8px}
+.oz table{width:100%;border-collapse:collapse;font-size:.88rem}
+.oz td{padding:4px 0;border-bottom:1px dashed var(--line)}
+.oz td:last-child{text-align:right;font-weight:500;white-space:nowrap;padding-left:10px}
+.oz p{margin:8px 0 0;font-size:.86rem;color:var(--muted)}
+.oz summary{cursor:pointer;font-weight:500;font-size:.92rem;list-style:none}
+.oz summary::-webkit-details-marker{display:none}
+.oz summary::after{content:" ▾";color:var(--muted)}
+.oz details[open] summary::after{content:" ▴"}
+
+/* diagram */
+#dia{margin-top:14px}
+.path{--c:var(--sel);position:relative}
+.ph{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 10px}
+.ph .t{font-weight:600;font-size:1.05rem}
+.ph .loc{font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.met{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:var(--card);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:12px;padding:7px 12px;font-weight:500;font-size:.97rem;position:relative;cursor:pointer;text-align:left}
+.met .ab{font-size:.76rem;color:var(--muted);font-weight:400}
+.met.br{border-style:solid;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.x2{font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.lnk{display:grid;grid-template-columns:34px 1fr;min-height:54px}
+.arw{position:relative}
+.arw::before{content:"";position:absolute;left:18px;top:2px;bottom:9px;width:2.5px;background:color-mix(in srgb,var(--c) 70%,var(--muted));border-radius:2px}
+.arw::after{content:"";position:absolute;left:13px;bottom:2px;border:6.5px solid transparent;border-top:8px solid color-mix(in srgb,var(--c) 70%,var(--muted));border-bottom:0}
+.arw.rev::before{background:repeating-linear-gradient(var(--muted) 0 5px,transparent 5px 9px);width:2px;left:18.5px}
+.arw.rev::after{border-top-color:var(--muted)}
+.arw.k::before{width:4px;left:17px;background:var(--key);box-shadow:0 0 8px var(--key-glow)}
+.arw.k::after{border-top-color:var(--key)}
+.arw .rv{position:absolute;left:8px;top:40%;font-size:.7rem;color:var(--muted);background:var(--bg);line-height:1;padding:2px 0}
+.side{padding:6px 0 10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.enz{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:3px 10px;font-size:.88rem;font-weight:500;cursor:pointer;text-align:left;position:relative}
+.enz.k1{background:color-mix(in srgb,var(--key) 16%,var(--card));border-color:var(--key);box-shadow:0 0 0 1px var(--key),0 0 14px var(--key-glow)}
+.enz.k2{background:color-mix(in srgb,var(--key) 24%,var(--card));border-color:var(--key);box-shadow:0 0 0 2px var(--key),0 0 22px var(--key-glow);font-weight:600}
+.enz .rl{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--atp);margin-left:6px}
+.enz .i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.55;margin-left:6px;vertical-align:middle}
+.loc2{font-size:.72rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.c{font-size:.76rem;font-weight:500;border-radius:7px;padding:1px 7px;line-height:1.55;white-space:nowrap;border:1px solid transparent}
+.c.cof{background:var(--cof-soft);color:var(--cof)}
+.c.p{background:var(--ok-soft);color:var(--ok)}
+.c.m{background:var(--no-soft);color:var(--no)}
+.c.e-atp{background:var(--atp-soft);color:var(--atp)}
+.c.e-nadh{background:var(--nadh-soft);color:var(--nadh)}
+.c.e-nadph{background:var(--nadph-soft);color:var(--nadph)}
+.c.e-gas{background:var(--gas-soft);color:var(--gas)}
+.c.in{background:transparent;border-color:currentColor;border-style:dashed}
+.c.dal{background:transparent;color:var(--muted);border:1px dashed var(--muted);cursor:pointer}
+.grp{display:flex;flex-wrap:wrap;gap:4px;border-radius:8px;position:relative}
+.brs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0 2px}
+.bc{font-size:.78rem;font-weight:500;border-radius:999px;padding:2px 10px 2px 8px;cursor:pointer;border:1.5px solid var(--bc);color:var(--bc);background:var(--card);display:inline-flex;align-items:center;gap:4px}
+.bc[aria-pressed="true"]{background:var(--bc);color:#fff}
+.att{margin:8px 0 8px 10px;padding:10px 0 4px 12px;border-left:3px solid var(--c);border-radius:0 0 0 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%)}
+.att .ph{margin-top:0}
+.att .x{margin-left:auto;border:0;background:var(--soft);border-radius:999px;width:28px;height:28px;cursor:pointer;color:var(--muted);flex:none}
+.join{font-size:.82rem;color:var(--muted);margin:2px 0 4px;display:flex;align-items:center;gap:6px}
+.join b{color:var(--fg);font-weight:500}
+.faz{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--c);margin:6px 0 6px 0}
+.loop{font-size:.85rem;color:var(--c);font-weight:500;margin:8px 0 0;display:flex;gap:6px;align-items:center}
+/* tape (anki) */
+.mk{cursor:pointer}
+.mk.hid{color:transparent!important;background:repeating-linear-gradient(135deg,var(--tape) 0 7px,var(--tape2) 7px 14px)!important;border-color:var(--tape2)!important;box-shadow:none!important;min-width:84px}
+.mk.hid *{visibility:hidden}
+.mk.hid .xb{visibility:visible}
+.grp.mk.hid{min-height:22px;min-width:70px}
+.mk.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+/* exam badges */
+.xb{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:999px;font-size:.7rem;font-weight:700;color:#fff;padding:0 5px;margin-left:6px;vertical-align:1px;cursor:pointer}
+.xb.r{background:var(--no)}
+.xb.o{background:var(--pot)}
+.noexam .xb{display:none}
+/* özet */
+.ozet .side .cof-g,.ozet .side .reg-g,.ozet .dals,.ozet .loc2,.ozet .enz .i{display:none}
+.ozet .lnk.dim .enz{opacity:.5;font-weight:400}
+.ozet .lnk.dim{min-height:34px}
+.ozet .lnk.dim .side{padding:3px 0 5px}
+.ozet .met{font-size:.92rem;padding:5px 11px}
+.ozet .lnk.hot .grp.en-g .c{font-size:.84rem;padding:2px 9px;box-shadow:0 0 0 1.5px currentColor}
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);
+ padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));z-index:5}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bar .cnt{color:var(--muted);font-size:.85rem;margin-right:auto}
+.btn{border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:.92rem}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg);padding:9px 20px}
+.btn:disabled{opacity:.4;cursor:default}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(10,14,22,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;z-index:10;transform:translateY(105%);transition:transform .25s ease;
+ padding:8px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.sheet .in{max-width:680px;margin:0 auto}
+.open .scrim{opacity:1;pointer-events:auto}
+.sheet{visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.open .sheet{transform:none;visibility:visible;transition:transform .25s ease}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 10px}
+.sheet h2{font-size:1.15rem;margin:0 0 6px;font-weight:600;padding-right:36px}
+.sheet .close{position:absolute;right:14px;top:14px;border:0;background:var(--soft);border-radius:999px;width:32px;height:32px;cursor:pointer}
+.sheet h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px;font-weight:500}
+.sheet p{margin:6px 0;font-size:.93rem}
+.tagr{display:flex;flex-wrap:wrap;gap:5px}
+.qz{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.9rem}
+.qz .src{font-size:.75rem;color:var(--muted)}
+.qz .ans{margin-top:6px;color:var(--ok);font-weight:500}
+.qz .ans.hid{color:var(--muted);font-weight:400;cursor:pointer;text-decoration:underline dotted}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:.78rem;color:var(--muted);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:22px;height:12px;border-radius:4px;display:inline-block}
+/* DNA */
+.dna-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 6px 6px;margin-top:14px;position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+#fork{width:100%;height:auto;display:block}
+#fork text{font-family:inherit;font-size:10.5px;font-weight:500;fill:var(--fg)}
+#fork .end{font-size:9.5px;fill:var(--muted)}
+#fork .s{transition:opacity .35s}
+#fork .off{opacity:0;pointer-events:none}
+#fork .cur .pr{filter:drop-shadow(0 0 5px var(--key-glow))}
+#fork .tg{cursor:pointer}
+#fork .lab rect{fill:var(--soft);stroke:var(--line)}
+#fork .lab.hid rect{fill:url(#tp);stroke:var(--tape2)}
+#fork .lab.hid text{visibility:hidden}
+.steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.st{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:28px 1fr;gap:4px 8px;cursor:pointer;opacity:.5;transition:opacity .2s}
+.st.on{opacity:1}
+.st.cur{border-color:var(--key);box-shadow:0 0 0 1px var(--key),0 0 14px var(--key-glow)}
+.st .no{font-weight:600;color:var(--muted);font-size:.9rem}
+.st .nm{font-weight:600}
+.st .nm.mk.hid{display:inline-block;border-radius:6px}
+.st .fn{grid-column:2;font-size:.88rem;color:var(--muted)}
+.st .kind{font-size:.75rem;color:var(--muted);font-weight:400}
+@media (max-width:420px){h1{font-size:1.3rem}.lnk{grid-template-columns:30px 1fr}.arw::before{left:15px}.arw::after{left:10px}.arw.k::before{left:14px}.arw.rev::before{left:15.5px}}
+</style></head><body>
+<nav class="ds-bar" aria-label="Konum"><a href="../../">🏠 Ders Arşivi</a> › <a href="../">Nazlıturta</a> › Yolaklar</nav>
+<div class="wrap" id="app">
+<h1>Yolak Şemaları</h1>
+<p class="sub" id="sub"></p>
+
+<div class="lbl">Biyokimya</div>
+<div class="row" id="paths"></div>
+<div class="lbl">Tıbbi Biyoloji</div>
+<div class="row" id="bio"></div>
+
+<div id="metaCtl">
+ <div class="lbl">Göster · kapalı olanlar bantlanır</div>
+ <div class="row lay" id="lays"></div>
+ <div class="ctl">
+  <div class="seg" id="mode"><button type="button" data-m="tam">Tam şema</button><button type="button" data-m="ozet">Özet</button></div>
+  <button type="button" class="pill" id="exT">❗ Sınav işaretleri</button>
+ </div>
+ <div id="addWrap"><div class="lbl">Yolak ekle · ilgili noktaya bağlanır</div><div class="row" id="adds"></div></div>
+</div>
+
+<div id="main"></div>
+<div class="legend" id="leg"></div>
+</div>
+
+<div class="bar"><div class="in">
+ <span class="cnt" id="cnt"></span>
+ <button class="btn" id="bBack" type="button" aria-label="Son açılanı geri kapat">◂</button>
+ <button class="btn" id="bReset" type="button">Baştan</button>
+ <button class="btn pri" id="bNext" type="button">Sonraki ▸</button>
+</div></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="in"><div class="grab"></div><button class="close" id="shX" type="button" aria-label="Kapat">✕</button><div id="shB"></div></div></div>
+
+<script>
+/* ---------- veri ---------- */
+var EX = {"gl2":["926ffd2704"],"dn8":["dfdcd1bbd6","0927969836","e46ac2ae2c","2c54ce2964"],"dn11":["d2db2b19ce","ab939e66a2","d59b832788"],"dn2":["d873d2cc8e","25ce9fdfbc","98afe771c2"],"dn5":["2edaf6785c"],"dn7":["2932a0e9c9","e46ac2ae2c","83ea0a4a43"],"gl6":["8a22d0daa7","fa6292820c"],"top:glikoliz":["8a22d0daa7","46a79e6e53","b8fb0bc82e","3bb68220d4","132772bc34","e1af472290","64574a22a5","b25ee7fb32","bb94e312f1","a5e5dbab26","61576ce9ce","de05c75286","fa6292820c","384f96ec83","a978309934"],"pd1":["fd1d05718b","f6128c7e2b","bb94e312f1","f0e6347a78","a83c04660a","887bff51d9"],"top:tca":["fd1d05718b","90d53ebd59","f6128c7e2b","ed6746c95d","f5d122dc51","f0e6347a78","a47419a20d","a83c04660a","887bff51d9"],"pp5":["8d81e745f5"],"top:ppp":["8d81e745f5","b36302ccd6","30ce969d79","d5f515d89e","7fdb45378b","7a3949132a","d108644da7","12511caa53","24d4a68822","ef8753ec94"],"top:glukoneogenez":["ffb8ccee06","441071c7b0","efaee68424","7575b9a7b6","f4daec1a30","785f17ee3d","f3cc1212cd","5379ba7470","b98d14b789"],"top:glikojenoliz":["4491c08788","b701c52e87","cce14abd10","b238bc3dce","9e519999af","590a4a3d1a","b94805fdec","b71cef5671","3340f5a4e0","a3ed1603c2","1aea914362","2611e016b1","409407972e","b445de877f","c484f868fc","332b3d11ea","f44b55a611","8d684aeeae"],"la1":["3bb68220d4","a978309934"],"gl1":["132772bc34","384f96ec83"],"gl3":["132772bc34","64574a22a5","785f17ee3d"],"gn6":["b701c52e87","b238bc3dce","f4daec1a30","b445de877f"],"go1":["cce14abd10","20c7b84f5c","9e519999af","b71cef5671","3340f5a4e0","409407972e","c484f868fc","8d684aeeae"],"tc3":["90d53ebd59","ed6746c95d"],"pp1":["b36302ccd6","d108644da7","12511caa53","24d4a68822"],"dn1":["97fda5ff8b"],"dn10":["00a19b5914"],"fr1":["b94805fdec","a3ed1603c2","2611e016b1","332b3d11ea"],"fr2":["b94805fdec"],"gl7":["a5e5dbab26","61576ce9ce"],"tc1":["ed6746c95d"],"tc4":["ed6746c95d"],"tc6":["ed6746c95d","f5d122dc51"],"ge3":["1aea914362","8d684aeeae"],"gn3":["7575b9a7b6"],"dn4":["734756b6f3"],"gn4":["785f17ee3d","b98d14b789"],"gn2":["f3cc1212cd"]};   // adım id -> soru id listesi (2. Komite arşivi)
+var QD = {"926ffd2704":["Glukoz-6-fosfat ve fruktoz-6-fosfatın birbirine dönüşümünde şu değerler bulunmuştur: ΔG° = +410 cal/mol, ΔG = -644 cal/mol. Doğru ifadeyi bulunuz.","Serbest enerji -644 cal/mol'dür ve glukoz-6-fosfatın fruktoz-6-fosfata dönüşümü kendiliğinden gerçekleşebilir","2021-22 MED103 Ara Sınav, 2021-22 MED103 Bütünleme, 2020-21 MED103 Online Final",3],"dfdcd1bbd6":["DNA replikasyonu sırasında DNA'nın bir zinciri (kesintili/geriden gelen zincir) ………. olarak adlandırılan küçük kesintili DNA parçalarından oluşur?","Okazaki parçaları","2020-21 MED103 Online Final",1],"d2db2b19ce":["Normal DNA replikasyonu sırasında telomerlerden genetik materyal kaybı hangi aşamada gerçekleşir?","Komşu Okazaki parçalarının birleştirilmesi","2022-23 MED103 Final, 2022-23 MED103 Bütünleme, 2022-23 MED103 Ara Sınav",3],"d873d2cc8e":["Aşağıdakilerden hangisi bu iki ifadeyi sırasıyla tanımlar? I. Replikasyon çatalının önünde atasal DNA'nın iki zincirini açar. II. DNA sentezinin başlatılması için gerekli olan bir RNA molekülünün (primer) sentezini başlatır.","Helikaz, Primaz","2022-23 MED103 Final, MED107 Ara Sınav",2],"25ce9fdfbc":["Aşağıdaki proteinlerden hangisi hidrojen bağlarını kırma yeteneğiyle bilinir?","DNA helikaz","2022-23 MED103 Bütünleme",1],"2edaf6785c":["_________, DNA replikasyonu sırasında ____________ üzerinde RNA primerleri sentezleyen bir proteindir.","Primaz . . . hem öncü (leading) hem de kesintili (lagging) zincirler","2022-23 MED103 Bütünleme",1],"2932a0e9c9":["DNA polimeraz hakkında aşağıdaki ifadelerden hangisi doğrudur?","DNA polimeraz 5' ucundan 3' ucuna doğru DNA sentezleyebilir","2022-23 MED103 Bütünleme",1],"8a22d0daa7":["Glikolitik yolun hangi basamağında serbest inorganik fosfat reaksiyona girerek 1,3-bisfosfogliserat oluşturur?","Gliseraldehit 3-fosfat dehidrogenaz","2021-22 MED104 3. Komite",1],"fd1d05718b":["Pirüvat dehidrogenaz kompleksi için aşağıdaki ifadelerden hangisi doğrudur?","Asetil-KoA enzimin negatif allosterik efektörüdür.","2021-22 MED104 3. Komite",1],"8d81e745f5":["“Eritrosit transaldolaz aktivitesi ... ölçümü için kullanılır.” cümlesindeki boşluğu uygun yanıtla doldurunuz.","Tiamin","2021-22 MED104 3. Komite",1],"ffb8ccee06":["Aşağıdakilerden hangisi glukoneogenez için kaynak olarak kullanılamaz?","Asetil-KoA","2021-22 MED104 3. Komite",1],"4491c08788":["Aşağıdaki ifadelerden hangisi doğrudur?","İskelet kası epinefrin ile uyarıldığında glikojenoliz için glikojen fosforilaz aktive olur.","2021-22 MED104 3. Komite",1],"0927969836":["Hangisi Okazaki fragmanları üretme yeteneğine sahiptir? (1 PUAN)","Kesintili zincir (lagging strand)","2024-25 MED150 3. Komite, 2021-22 MED104 3. Komite",2],"46a79e6e53":["17) Glikolizde aşağıdaki enzimlerden hangisinin aktivitesi artmış Glukoz-6-P düzeyleri tarafından inhibe edilir?","Hekzokinaz","MED104 Final",1],"b8fb0bc82e":["18) Glikoliz hakkında aşağıdaki ifadelerden hangisi doğrudur?","Glikoliz sırasında glukozdan açığa çıkan serbest enerjinin bir kısmı ATP ve NADH formunda korunur.","MED104 Final",1],"3bb68220d4":["19) Cori döngüsü hangi dokular arasında gerçekleşir?","Kas ve karaciğer","MED104 Final",1],"132772bc34":["20) Glikolizin düzenlenmesi 3 basamakta gerçekleşir. Bu basamaklarda görev alan enzimler hekzokinaz, fosfofruktokinaz ve ______________'dır?","Pirüvat kinaz","MED104 Final",1],"b701c52e87":["21) Glukoz-6-fosfataz enzimi hangi doku(lar)da bulunur? I. Karaciğer II. Kas III. Böbrek IV. Adipoz doku","Yalnız I ve III","MED104 Final",1],"cce14abd10":["22) Hangisi/hangileri kas dokusunda glikojen fosforilaz enziminin inhibitörlerindendir? I. Glukoz-6-fosfat II. ATP III. Glukoz","Yalnız I ve II","MED104 Final",1],"90d53ebd59":["23) Sitrik asit döngüsünün hız kısıtlayıcı basamağı hangi enzimdir?","Sitrat sentaz","MED104 Final",1],"b36302ccd6":["25) Hangi molekül(ler) pentoz fosfat yolunun ürünlerindendir? I. ATP II. NADPH III. NADH IV. Glukoz-6-fosfat","Yalnız II","MED104 Final",1],"e1af472290":["Glikoliz hangi organizmalarda gerçekleşir? I. Aerobik organizmalar II. Anaerobik organizmalar III. Yalnızca mitokondrisi olanlar","Yalnızca I ve II","MED104 Bütünleme",1],"20c7b84f5c":["Hangi yolaklar katabolik yolaklar olarak sınıflandırılabilir? I. Glukoneogenez II. Glikoliz III. Glikojenoliz IV. Glikogenez","Yalnızca II ve III","MED104 Bütünleme",1],"30ce969d79":["Pentoz fosfat yolağının temel amacı nedir?","NADPH üretmek","MED104 Bütünleme",1],"64574a22a5":["Glikolizin hız kısıtlayıcı basamağı hangisidir?","Fosfofruktokinaz 1","MED104 Bütünleme",1],"b238bc3dce":["Glukoz-6-fosfataz enzimi karaciğerde ve ___________ bulunur.","Böbrekte","MED104 Bütünleme",1],"9e519999af":["Vücutta açlık durumunda glikojenoliz uyarılır.","Doğru","MED104 Bütünleme",1],"f6128c7e2b":["Piruvat dehidrogenaz, ............. bileşiğinin .............. bileşiğine dönüşümünü katalizler.","Piruvik asit / Asetil-KoA","MED107 Ara Sınav",1],"97fda5ff8b":["Aşağıdaki açıklamalardan hangisi replikasyon orijini kompleksini (ORC) tanımlar?","DNA sentezinin başlaması, Replikasyon Orijini adı verilen özgül DNA dizi elemanlarıyla ilişkilidir","MED107 Ara Sınav",1],"ab939e66a2":["Telomerik tekrar dizilerinin temel görevi nedir?","Kromozom uçlarını yıkımdan korumak ve diğer kromozomlarla kaynaşmasını önlemek","2024-25 MED150 2. Komite",1],"00a19b5914":["Bir araştırmacı ökaryotik bir hücrede DNA replikasyonunu incelemektedir. Deney sırasında DNA ligaz aktivitesini inhibe etmektedir. Bu inhibisyon sonucunda aşağıdaki durumlardan hangisinin gerçekleşmesi en olasıdır?","Kesintili (lagging) zincirdeki Okazaki parçaları kesintisiz bir DNA zinciri oluşturacak şekilde birleştirilemeyecektir.","2024-25 MED150 2. Komite",1],"590a4a3d1a":["Aşağıdaki dokulardan hangisi glikojen depolar? (1,5 puan)","Kas","2024-25 MED150 2. Komite",1],"441071c7b0":["Aşağıdaki öncüllerden hangisi insanlarda glukoneogenez için kullanılamaz?","Lösin","2024-25 MED150 3. Komite",1],"efaee68424":["Glukoneogenezde NADH molekülleri neden önemlidir?","1,3-bisfosfogliseratı gliseraldehit-3-fosfata indirgemek için","2024-25 MED150 3. Komite",1],"d5f515d89e":["Pentoz fosfat yolu ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?","İnsülin, glukoz-6-fosfat dehidrogenaz ekspresyonunu azaltır.","2024-25 MED150 3. Komite",1],"b94805fdec":["Yüksek doz intravenöz fruktoz infüzyonu sonucunda aşağıdakilerden hangisi artmaz?","Fruktoz 1,6-bisfosfat","2024-25 MED150 3. Komite",1],"b71cef5671":["Aşağıdakilerden hangisi epinefrinin kas dokusunda glikojen yıkımı üzerindeki etkilerinden biri değildir?","Protein fosfatazlar aktive olur.","2024-25 MED150 3. Komite",1],"b25ee7fb32":["Bir hasta kas güçsüzlüğü, ağır fiziksel aktiviteleri gerçekleştirememe ve beklenenden daha erken ortaya çıkan yorgunluk şikayetleriyle başvurmaktadır. İskelet kaslarındaki anaerobik metabolik yolun ÇALIŞMADIĞI tespit edilmiştir. Bu hastada gözlenen metabolik patolojiyi aşağıdaki enzim eksikliklerinden hangisi açıklayabilir?","Laktat dehidrogenaz","2024-25 MED150 3. Komite",1],"3340f5a4e0":["Epinefrine yanıt olarak hem karaciğerde hem de kasta glikojenolizi başlatan ikincil haberci hangisidir?","cAMP","2024-25 MED150 3. Komite",1],"bb94e312f1":["Tiamin eksikliği olan bir hastada nörolojik bozukluk bulguları görülmektedir. NAD⁺ rejenerasyonunun yetersizliği nedeniyle hangi glikoliz basamağının dolaylı olarak etkilenmesi en olasıdır?","Gliseraldehit-3-fosfat dehidrogenaz","2024-25 MED150 3. Komite",1],"a5e5dbab26":["Eritrositlerde (RBC) 2,3-BPG oluştuğunda glikolizden net sıfır ATP kazancı elde edilmesini ne açıklar?","ATP üreten basamakların atlanması (bypass edilmesi)","2024-25 MED150 3. Komite",1],"61576ce9ce":["Aşağıdaki enzimlerden hangisi substrat düzeyinde fosforilasyona örnek olan bir reaksiyonu katalizler?","Fosfogliserat kinaz","2024-25 MED150 3. Komite",1],"ed6746c95d":["Krebs döngüsünün hızını kontrol etmek için aşağıdaki enzimlerden hangileri allosterik olarak düzenlenir? I. Sitrat sentaz II. İzositrat dehidrogenaz III. Süksinat dehidrogenaz IV. Malat dehidrogenaz V. Alfa-ketoglutarat dehidrogenaz","I, II ve V","2024-25 MED150 3. Komite",1],"7fdb45378b":["Pentoz fosfat yolundaki reaksiyonlar için aşağıdaki koenzimlerden hangisi gereklidir?","Tiamin pirofosfat","2024-25 MED150 3. Komite",1],"a3ed1603c2":["Sorbitol yolunda glukoz aşağıdaki ürünlerden hangisine dönüştürülür?","Fruktoz","2024-25 MED150 3. Komite",1],"d59b832788":["İnsan somatik hücrelerinde telomeraz ekspresyonu genellikle nasıldır?","Sınırlıdır","2025-26 MED150 Final",1],"98afe771c2":["DNA replikasyonunda helikazın rolü nedir?","DNA çift sarmalını açar","2025-26 MED150 Final",1],"1aea914362":["İnsülin glikojen sentezini destekler ve yıkımını inhibe eder. Aşağıdakilerden hangisi bu süreçte Protein Fosfataz 1'in (PP1) mekanizmasını tanımlar?","Fosforilaz Kinaz ve Glikojen Fosforilazdan fosfat gruplarını uzaklaştırarak onları anında inaktive eder.","2025-26 MED150 Final",1],"2611e016b1":["Fruktoz metabolizması neden glukoz metabolizmasına göre belirgin şekilde daha hızlı ve daha az düzenlenmiştir?","Fruktoz, glikolizin temel hız kısıtlayıcı düzenleyici enzimi olan Fosfofruktokinaz-1'i (PFK-1) baypas eder.","2025-26 MED150 Final, 2025-26 MED150 3. Komite",2],"7a3949132a":["Aşağıdakilerden hangisi Pentoz Fosfat Yolağının iki temel metabolik amacıdır?","NADPH ve Riboz-5-fosfat üretmek","2025-26 MED150 Final",1],"d108644da7":["Kırmızı kan hücrelerinde (eritrositlerde) NADPH, hangi önemli antioksidanın aktif kaynağını korumak için kritik öneme sahiptir?","İndirgenmiş Glutatyon (GSH)","2025-26 MED150 Final",1],"12511caa53":["G6PD eksikliği krizi geçiren bir hastanın histolojik periferik kan yaymasında, hasarlı ve çökmüş hemoglobinin dalak tarafından uzaklaştırıldığını gösteren karakteristik bulgular nelerdir?","\"Isırılmış hücreler\" (Bite cells) ve Heinz cisimcikleri","2025-26 MED150 Final",1],"7575b9a7b6":["Lipoliz sırasında trigliseritler serbest yağ asitleri ve gliserole parçalanır. Gliserolün glukoneogenezde kullanılabilmesi için neden karaciğere veya böbreklere taşınması gerekir?","Yağ dokusunda gliserol kinaz enzimi eksiktir.","2025-26 MED150 Final, 2025-26 MED150 3. Komite",2],"f5d122dc51":["Aşağıdaki TCA döngüsü enzimlerinden hangisi, iç mitokondriyal membrana gömülü olması ve doğrudan elektron taşıma zincirinde görev yapması bakımından benzersizdir?","Süksinat dehidrogenaz","2025-26 MED150 Final, 2025-26 MED150 Bütünleme, 2025-26 MED150 3. Komite",3],"f0e6347a78":["Pirüvatın asetil-KoA'ya dönüşümü pirüvat dehidrogenaz (PDH) kompleksi tarafından katalizlenir. Aşağıdakilerden hangisi bu reaksiyon için gerekli olan beş temel koenzimden biri DEĞİLDİR?","Piridoksal fosfat (B6 Vitamini)","2025-26 MED150 Final, 2025-26 MED150 3. Komite",2],"e46ac2ae2c":["DNA replikasyonu sırasında öncü (leading) zincirin sentezi kesintisiz ilerlerken, kesintili (lagging) zincirin sentezi süreksiz olarak gerçekleşir. Bu farkı en iyi açıklayan ifade aşağıdakilerden hangisidir?","DNA polimeraz DNA'yı yalnızca 5'→3' yönünde sentezleyebilir","2025-26 MED150 2. Komite",1],"734756b6f3":["Replikasyon çatalının önünde oluşan burulma (torsiyonel) gerilimini gidermekten sorumlu enzim aşağıdakilerden hangisidir?","Topoizomeraz","2025-26 MED150 2. Komite",1],"de05c75286":["78. Karbonhidrattan zengin bir öğünün ardından insülin düzeyleri yükselir. Bu hormonal değişim karaciğerdeki glikolizi nasıl etkiler?","PFK-1'i güçlü bir şekilde aktive eden ve ATP inhibisyonunu aşan Fruktoz-2,6-bisfosfat düzeylerini artırır.","2025-26 MED150 Bütünleme, 2025-26 MED150 3. Komite",2],"fa6292820c":["Gliseraldehit-3-fosfat dehidrogenaz tarafından katalizlenen glikolizin 6. reaksiyonu, gereksinimleri açısından benzersizdir. Bu basamak, 1,3-bisfosfogliserat (1,3-BPG) oluşturmak için aşağıdakilerden hangisini kullanır?","İnorganik sitozolik fosfat","2025-26 MED150 3. Komite",1],"f4daec1a30":["Karaciğerde, glukoz-6-fosfatı (G6P) kan dolaşımına taşınabilmesi için serbest glukoza dönüştürmekten sorumlu enzim hangisidir?","Glukoz-6-fosfataz","2025-26 MED150 3. Komite",1],"409407972e":["Glukagon veya epinefrin, glikojen yıkımını başlatmak için G-proteini ile kenetli bir reseptöre (GPCR) bağlandığında, adenilil siklaz tarafından doğrudan üretilen ikincil haberci hangisidir?","cAMP","2025-26 MED150 3. Komite",1],"24d4a68822":["Pentoz fosfat yolunun (PPP) oksidatif fazında hız kısıtlayıcı enzim hangisidir ve temel olarak nasıl düzenlenir?","Glukoz-6-fosfat dehidrogenaz (G6PD); yüksek NADPH düzeyleri tarafından inhibe edilir","2025-26 MED150 3. Komite",1],"ef8753ec94":["Karaciğerde UDP-glukuronat kullanılarak gerçekleştirilen konjugasyon reaksiyonlarının temel fizyolojik amacı nedir?","Toksik veya çözünmeyen bir maddeye bir molekül bağlayarak idrar veya safra ile atılım için suda yüksek oranda çözünür hale getirmek","2025-26 MED150 3. Komite",1],"785f17ee3d":["Fosfofruktokinaz-1 tarafından katalizlenen geri dönüşümsüz glikoliz basamağını baypas etmekten sorumlu enzim hangisidir?","Fruktoz 1,6-bisfosfataz","2025-26 MED150 3. Komite",1],"f3cc1212cd":["Açlık durumunda glukagon hormonu glukoneogenezi nasıl teşvik eder?","Fruktoz 2,6-bisfosfatın yıkımına neden olarak","2025-26 MED150 3. Komite",1],"b445de877f":["Von Gierke Hastalığı (Tip I), hapsedilmiş glukoz ve aşırı yağ/glikojen depolanması nedeniyle şiddetli açlık hipoglisemisi ve ağır hepatomegali ile sonuçlanır. Bu durumda hangi baypas basamağı bloke olmuştur?","Baypas 3 (Glukoz 6-fosfattan Serbest Glukoza)","2025-26 MED150 3. Komite",1],"c484f868fc":["Fosforilasyon kaskadında, glikojen fosforilazı doğrudan fosforilleyerek inaktif 'b' formundan aktif 'a' formuna dönüştürmekten sorumlu enzim hangisidir?","Fosforilaz kinaz","2025-26 MED150 3. Komite",1],"332b3d11ea":["Aşağıdaki enzimlerden hangisi düşük Km değeri nedeniyle fruktozu karaciğer hücrelerinin içinde hızla hapsetmekten sorumludur?","Fruktokinaz","2025-26 MED150 3. Komite",1],"2c54ce2964":["53. Okazaki fragmanları ile ilgili hangi ifade DOĞRUDUR?","Kesintili (lagging) zincir üzerinde sentezlenen kısa DNA fragmanlarıdır.","2025-26 MED150 Bütünleme",1],"83ea0a4a43":["55. Replikasyon sırasında yeni DNA zincirlerini hangi enzim sentezler?","DNA polimeraz","2025-26 MED150 Bütünleme",1],"5379ba7470":["74. Hücresel düzeyde glukoneogenez reaksiyonları sırasıyla nerede başlar ve nerede biter?","Mitokondri; Sitoplazma","2025-26 MED150 Bütünleme",1],"f44b55a611":["75. Kas hücreleri aşağıdaki enzimlerden hangisinden yoksun oldukları için kana serbest glukoz salamazlar?","Glukoz 6-fosfataz","2025-26 MED150 Bütünleme",1],"b98d14b789":["76. Karaciğerde yüksek hücresel AMP konsantrasyonu düşük enerji durumunu gösterir. AMP glukoneogenezi allosterik olarak nasıl düzenler?","Fruktoz 1,6-bisfosfatazı güçlü bir şekilde inhibe eder","2025-26 MED150 Bütünleme",1],"384f96ec83":["77. Aşağıdaki ifadelerden hangisi karaciğerdeki Glukokinazın düzenleyici davranışını doğru bir şekilde tanımlar?","Ürün inhibisyonuna uğramaz; bu da karaciğerin çok büyük miktarlarda fazla glukozu depolamasına olanak tanır.","2025-26 MED150 Bütünleme",1],"a978309934":["79. Anaerobik bir ortamda hücreler pirüvatı laktata dönüştürür. Bu özgül reaksiyonun hücresel sağkalım için mutlak gerekliliği nedir?","Gliseraldehit-3-fosfat dehidrogenazın (6. Basamak) çalışmaya devam etmesi için gereken NAD+'yı rejenere eder.","2025-26 MED150 Bütünleme",1],"a47419a20d":["84. Yüksek düzeyde aktif iskelet kasında, ani hücresel efora enerji üretiminin uyum sağlamasını güvence altına almak üzere kas kasılması sırasında salınarak TCA döngüsünün birkaç anahtar enzimini güçlü bir şekilde aktive eden iyon aşağıdakilerden hangisidir?","Kalsiyum (Ca2+)","2025-26 MED150 Bütünleme",1],"a83c04660a":["85. Ağır alkol kötüye kullanımı olan bir hasta konfüzyon, nistagmus, ataksi ve ağır bellek kaybı (Wernicke-Korsakoff Sendromu) ile başvuruyor. Bu klinik tablo büyük ölçüde aşağıdaki koenzimlerden hangisinin eksikliğine bağlı TCA döngüsü bozukluğundan kaynaklanmaktadır?","Tiamin (B1 Vitamini)","2025-26 MED150 Bütünleme",1],"887bff51d9":["86. Nadir bir genetik hastalık, pirüvat dehidrogenaz (PDH) kompleksinin yetersiz çalışmasına yol açmaktadır. Bu durum, bebeklik döneminde ağır nörolojik disfonksiyona neden olan alternatif bir yola yönlendirilen pirüvat birikimine sebep olur. Doğrudan bir sonuç olarak kanda hangi madde birikir?","Laktik asit","2025-26 MED150 Bütünleme",1],"8d684aeeae":["89. Glikojen fosforilazın (fosforilasyonla aktive olur) ve glikojen sentazın (fosforilasyonla inaktive olur) düzenlenmesi aşağıdakilerden hangisinin temel bir örneğidir?","Kovalent modifikasyon ile koordineli düzenleme","2025-26 MED150 Bütünleme",1]};   // soru id -> [soru, doğru cevap, kaynaklar, kaç kez]
+var TOPQ = {"glikoliz":16,"tca":12,"ppp":10,"glukoneogenez":10,"glikojenoliz":19}; // yolak -> konunun tüm soru sayısı
+
+var P = {
+glikoliz:{ad:'Glikoliz',renk:'#3b6fe0',yer:'Sitozol · tüm hücreler',bas:['Glukoz','','GLC'],a:[
+ {id:'gl1',enz:'Heksokinaz / Glukokinaz',k:1,e:['-ATP'],cof:['Mg²⁺'],reg:['-G6P (HK)','-F6P → GKRP (GK)','+İnsülin (GK sentezi)'],u:['Glukoz-6-fosfat','G6P','G6P'],
+  n:'Glukozu hücrede hapseder: fosforlu glukoz GLUT\'tan çıkamaz.\nHeksokinaz: tüm dokular, Km düşük (~0,1 mM), ürünü G6P ile inhibe olur.\nGlukokinaz (heksokinaz IV): karaciğer ve pankreas β-hücresi. Km yüksek (~10 mM), G6P ile inhibe olmaz. Açlıkta GKRP onu çekirdekte tutar, glukoz yükselince serbestlenir. Böylece karaciğer glukozu ancak tokken çeker.'},
+ {id:'gl2',enz:'Fosfoglukoz izomeraz',r:1,u:['Fruktoz-6-fosfat','F6P','F6P']},
+ {id:'gl3',enz:'Fosfofruktokinaz-1 (PFK-1)',k:2,e:['-ATP'],cof:['Mg²⁺'],reg:['+F-2,6-BP','+AMP','-ATP','-Sitrat','-H⁺'],u:['Fruktoz-1,6-bisfosfat','F-1,6-BP','F16BP'],
+  n:'Hız kısıtlayıcı basamak ve glikolize "bağlanma" noktası.\nEn güçlü aktivatör fruktoz-2,6-bisfosfat. Onu PFK-2 yapar: karaciğerde insülin PFK-2\'yi açar (F-2,6-BP ↑, glikoliz ↑), glukagon cAMP/PKA ile kapatır (F-2,6-BP ↓, glukoneogenez ↑).\nATP ve sitrat "enerji bol" sinyali, AMP "enerji az" sinyali.'},
+ {id:'gl4',enz:'Aldolaz A',r:1,u:['DHAP + Gliseraldehit-3-P','DHAP + G3P','TRI'],n:'Altı karbon ikiye bölünür. Aldolaz B karaciğerde fruktoz-1-fosfatı da yıkar; eksikliği herediter fruktoz intoleransı.'},
+ {id:'gl5',enz:'Trioz fosfat izomeraz',r:1,x2:1,u:['Gliseraldehit-3-fosfat','G3P','G3P'],n:'DHAP, G3P\'ye çevrilir. Buradan sonra her basamak glukoz başına iki kez döner.',dal:[['Gliserol-3-P','DHAP, gliserol-3-fosfat dehidrogenaz ile gliserol-3-P olur: TG ve fosfolipit sentezinin iskeleti. Aynı tepkime gliserol fosfat mekiğinin sitozol kolu.']]},
+ {id:'gl6',enz:'Gliseraldehit-3-P dehidrogenaz',r:1,e:['-Pᵢ','+NADH'],u:['1,3-Bisfosfogliserat','1,3-BPG','BPG'],
+  n:'Glikolizde inorganik fosfatın girdiği tek basamak: oksidasyon enerjisi yüksek enerjili açil fosfat bağında saklanır.\nArsenat Pᵢ\'nin yerine geçerse bu bağ kurulmaz, sonraki basamakta ATP kazanılmaz.\nNADH aerobikte mekiklerle mitokondriye, anaerobikte laktata gider. NAD⁺ yenilenmezse glikoliz burada durur.'},
+ {id:'gl7',enz:'Fosfogliserat kinaz',r:1,e:['+ATP'],cof:['Mg²⁺'],u:['3-Fosfogliserat','3-PG','PG3'],n:'İlk substrat düzeyinde fosforilasyon: glukoz başına 2 ATP, yatırılan 2 ATP geri alınır.',dal:[['2,3-BPG şantı','Eritrositte bisfosfogliserat mutaz 1,3-BPG\'yi 2,3-BPG\'ye çevirir. 2,3-BPG hemoglobinin O₂ afinitesini düşürür, dokuya O₂ bırakılır. Bu yoldan geçen trioz bu basamağın ATP\'sini kazanmaz (bu kolda net ATP 0).']]},
+ {id:'gl8',enz:'Fosfogliserat mutaz',r:1,u:['2-Fosfogliserat','2-PG','PG2']},
+ {id:'gl9',enz:'Enolaz',r:1,e:['+H₂O'],cof:['Mg²⁺'],reg:['-Florür'],u:['Fosfoenolpiruvat','PEP','PEP'],n:'Su çıkarak yüksek enerjili enol fosfat oluşur.\nFlorür enolazı inhibe eder: kan şekeri tüplerinde (gri kapak) glikolizi durdurmak için kullanılır.'},
+ {id:'gl10',enz:'Piruvat kinaz',k:1,e:['+ATP'],cof:['Mg²⁺','K⁺'],reg:['+F-1,6-BP (ileri besleme)','-ATP','-Alanin','-Glukagon (PKA, karaciğer)'],u:['Piruvat','','PIR'],
+  n:'İkinci substrat düzeyinde fosforilasyon, geri dönüşümsüz.\nF-1,6-BP ileri beslemeyle aktive eder. Karaciğerde glukagon PKA ile fosforilleyip kapatır: PEP glukoneogeneze kalır.\nPiruvat kinaz eksikliği: eritrosit ATP\'si düşer, hemolitik anemi.'}],
+ oz:{d:'Glukoz + 2 NAD⁺ + 2 ADP + 2 Pᵢ → 2 Piruvat + 2 NADH + 2 ATP + 2 H₂O',t:[['Yatırım (HK, PFK-1)','−2 ATP'],['Kazanç (PGK, PK), ×2','+4 ATP'],['GAPDH, ×2','+2 NADH'],['Net','2 ATP + 2 NADH']],n:'Geri dönüşümsüz üç basamak (HK, PFK-1, PK) düzenleme noktasıdır ve glukoneogenezde atlanır. Oksijen yoksa NADH laktat yapımında harcanır, net 2 ATP kalır.'}},
+
+laktat:{ad:'Laktat (anaerobik)',kisa:'Laktat',renk:'#6b7280',yer:'Sitozol · kas, eritrosit',bas:['Piruvat','','PIR'],a:[
+ {id:'la1',enz:'Laktat dehidrogenaz (LDH)',r:1,e:['-NADH','+NAD⁺'],u:['Laktat','','LAK'],n:'Asıl amaç NAD⁺ yenilemek: NAD⁺ olmadan GAPDH durur, glikoliz ATP üretemez. Mitokondrisi olmayan eritrosit ve O₂\'si yetmeyen kas buna bağımlı.\nCori döngüsü: laktat kanla karaciğere gider, glukoneogenezle glukoza döner, glukoz kasa/eritrosite geri gelir.'}],
+ oz:{d:'Piruvat + NADH ⇄ Laktat + NAD⁺',t:[['Glukoz → 2 laktat','net 2 ATP']],n:'Cori döngüsünde kas 2 ATP kazanır, karaciğer glukozu geri yapmak için 6 ATP harcar.'}},
+
+pdh:{ad:'Piruvat dehidrogenaz',kisa:'PDH',renk:'#8a7a12',yer:'Mitokondri matriksi',bas:['Piruvat','','PIR'],a:[
+ {id:'pd1',enz:'Piruvat dehidrogenaz kompleksi',k:1,e:['+NADH','+CO₂'],cof:['TPP (B1)','Lipoat','KoA (B5)','FAD (B2)','NAD⁺ (B3)'],reg:['-Asetil-KoA','-NADH','-ATP','+AMP','+Ca²⁺','+İnsülin (fosfataz)'],u:['Asetil-KoA','','ACOA'],
+  n:'Glikoliz ile sitrat döngüsü arasındaki geri dönüşümsüz köprü: asetil-KoA bir daha glukoza dönemez.\nÜç enzim, beş kofaktör: E1 (TPP), E2 (lipoat + KoA), E3 (FAD + NAD⁺).\nPDH kinaz fosforilleyip kapatır (asetil-KoA, NADH, ATP kinazı uyarır). PDH fosfataz açar (Ca²⁺, insülin).\nTiamin eksikliğinde (alkolizm) piruvat birikir: laktik asidoz, Wernicke. Arsenit lipoatı bağlar. Doğumsal PDH eksikliği: laktik asidoz, nörolojik bulgular; ketojenik diyet.'}],
+ oz:{d:'Piruvat + KoA + NAD⁺ → Asetil-KoA + CO₂ + NADH',t:[['Glukoz başına (×2)','2 NADH, 2 CO₂']],n:'Beş kofaktör: TPP, lipoik asit, KoA, FAD, NAD⁺.'}},
+
+tca:{ad:'Sitrat (Krebs) döngüsü',kisa:'Sitrat döngüsü',renk:'#0a8fb0',yer:'Mitokondri matriksi',dongu:1,bas:['Asetil-KoA','+ Oksaloasetat','ACOA'],a:[
+ {id:'tc1',enz:'Sitrat sentaz',k:1,e:['-OAA','+KoA'],reg:['-Sitrat','-ATP','-NADH','-Süksinil-KoA'],u:['Sitrat','','SIT'],n:'Asetil-KoA oksaloasetatla birleşir. Geri dönüşümsüz.',dal:[['Yağ asidi sentezi','Enerji bolken sitrat sitozole çıkar; ATP-sitrat liyaz onu asetil-KoA\'ya böler: yağ asidi ve kolesterol sentezi. Sitozoldeki sitrat PFK-1\'i inhibe eder.']]},
+ {id:'tc2',enz:'Akonitaz',r:1,cof:['Fe-S'],reg:['-Florositrat'],u:['İzositrat','','IZO'],n:'Floroasetat (fare zehiri) florositrata dönüşüp akonitazı bloke eder.'},
+ {id:'tc3',enz:'İzositrat dehidrogenaz',k:2,e:['+NADH','+CO₂'],reg:['+ADP','+Ca²⁺','-ATP','-NADH'],u:['α-Ketoglutarat','α-KG','AKG'],n:'Döngünün hız kısıtlayıcı basamağı, ilk oksidatif dekarboksilasyon.',dal:[['Glutamat','α-KG ⇄ glutamat (transaminasyon, glutamat dehidrogenaz): amino asit metabolizmasıyla kavşak.']]},
+ {id:'tc4',enz:'α-Ketoglutarat dehidrogenaz',k:1,e:['+NADH','+CO₂'],cof:['TPP (B1)','Lipoat','KoA (B5)','FAD (B2)','NAD⁺ (B3)'],reg:['-Süksinil-KoA','-NADH','+Ca²⁺'],u:['Süksinil-KoA','','SUK'],n:'PDH ile aynı yapı ve aynı beş kofaktör: tiamin eksikliği ve arsenit burayı da vurur.',dal:[['Hem sentezi','Süksinil-KoA + glisin → δ-ALA: hem sentezinin ilk basamağı.'],['Propiyonil-KoA','Tek karbonlu yağ asitleri ve Val, Ile, Met, Thr: propiyonil-KoA → metilmalonil-KoA (B12) → süksinil-KoA olarak döngüye girer.']]},
+ {id:'tc5',enz:'Süksinil-KoA sentetaz',r:1,e:['+GTP'],u:['Süksinat','','SUC'],n:'Döngüdeki tek substrat düzeyinde fosforilasyon (GTP; bazı dokularda ATP).'},
+ {id:'tc6',enz:'Süksinat dehidrogenaz',r:1,e:['+FADH₂'],cof:['FAD'],reg:['-Malonat'],u:['Fumarat','','FUM'],n:'İç mitokondri zarına gömülü tek döngü enzimi: aynı zamanda ETZ Kompleks II. Elektronları doğrudan ubikinona (Q) verir.\nMalonat kompetitif inhibitör.'},
+ {id:'tc7',enz:'Fumaraz',r:1,e:['-H₂O'],u:['Malat','','MAL']},
+ {id:'tc8',enz:'Malat dehidrogenaz',r:1,e:['+NADH'],u:['Oksaloasetat','OAA','OAA'],n:'ΔG°′ pozitif; tepkimeyi sitrat sentazın OAA\'yı hızla çekmesi yürütür. Malat-aspartat mekiğinin de parçası.',dal:[['Glukoneogenez','Açlıkta OAA malat olarak sitozole çıkar, PEPCK ile PEP olur. OAA glukoneogeneze kayınca döngü yavaşlar, asetil-KoA keton cisimlerine gider.']]}],
+ oz:{d:'Asetil-KoA + 3 NAD⁺ + FAD + GDP + Pᵢ + 2 H₂O → 2 CO₂ + 3 NADH + FADH₂ + GTP + KoA',t:[['NADH (İDH, α-KGDH, MDH)','3'],['FADH₂ (SDH)','1'],['GTP (süksinil-KoA sentetaz)','1'],['CO₂ (İDH, α-KGDH)','2'],['Toplam','~10 ATP / tur']],n:'Glukoz başına iki tur. Kasılan kasta Ca²⁺ İDH ve α-KGDH\'yi uyarır.'}},
+
+glukoneogenez:{ad:'Glukoneogenez',renk:'#b4235a',yer:'Karaciğer, böbrek · mitokondri → sitozol → ER',bas:['Piruvat','','PIR'],a:[
+ {id:'gn1',enz:'Piruvat karboksilaz',k:1,e:['-ATP','-CO₂'],cof:['Biyotin (B7)'],reg:['+Asetil-KoA (zorunlu)'],u:['Oksaloasetat','OAA','OAA'],yer:'mitokondri',
+  n:'İlk atlama basamağı, mitokondride. Asetil-KoA zorunlu aktivatör: açlıkta yağ asidi yıkımı bu enzimi açar.\nOAA mitokondri zarından geçemez; malata indirgenip dışarı çıkar (sitozole NADH de taşımış olur).'},
+ {id:'gn2',enz:'PEP karboksikinaz (PEPCK)',k:1,e:['-GTP','+CO₂'],reg:['+Glukagon, kortizol (sentez)','-İnsülin'],u:['Fosfoenolpiruvat','PEP','PEP'],yer:'sitozol',n:'İlk iki basamak birlikte piruvat kinazı atlar: iki yüksek enerjili fosfat harcanır.'},
+ {id:'gn3',enz:'Glikolizin geri dönüşümlü 5 basamağı',r:1,e:['-ATP','-NADH'],u:['Fruktoz-1,6-bisfosfat','F-1,6-BP','F16BP'],n:'Enolaz → mutaz → PGK (ATP harcar) → GAPDH (NADH harcar) → TPI → aldolaz, ters yönde. İki trioz birleşir. ATP ve NADH trioz başına; glukoz başına ikişer.\nGliserol buraya katılır: gliserol kinaz (karaciğerde var, adipozda yok) → gliserol-3-P → DHAP.'},
+ {id:'gn4',enz:'Fruktoz-1,6-bisfosfataz',k:2,e:['+Pᵢ'],reg:['-F-2,6-BP','-AMP','+Sitrat'],u:['Fruktoz-6-fosfat','F6P','F6P'],n:'Hız kısıtlayıcı basamak; PFK-1\'in tam tersi düzenlenir. AMP (enerji az) ve F-2,6-BP (insülin, tokluk) inhibe eder. Glukagon F-2,6-BP\'yi düşürerek bu enzimi serbest bırakır.'},
+ {id:'gn5',enz:'Fosfoglukoz izomeraz',r:1,u:['Glukoz-6-fosfat','G6P','G6P']},
+ {id:'gn6',enz:'Glukoz-6-fosfataz',k:1,e:['+Pᵢ'],u:['Glukoz','','GLC'],yer:'ER lümeni',n:'Yalnız karaciğer ve böbrekte (az miktar bağırsakta). Kasta YOK: kas glikojeni kana glukoz veremez.\nEksikliği von Gierke (Tip I glikojen depo hastalığı): ağır açlık hipoglisemisi, hepatomegali, laktik asidoz, hiperürisemi, hiperlipidemi.'}],
+ oz:{d:'2 Piruvat + 4 ATP + 2 GTP + 2 NADH → Glukoz (+ 4 ADP + 2 GDP + 6 Pᵢ + 2 NAD⁺)',t:[['ATP (PC ×2, PGK ×2)','−4'],['GTP (PEPCK ×2)','−2'],['NADH (GAPDH ×2)','−2'],['Atlanan basamak','3 (4 enzimle)']],n:'Kaynaklar: laktat, alanin ve glukojenik amino asitler, gliserol, propiyonil-KoA. Asetil-KoA ve çift karbonlu yağ asitleri net glukoz yapamaz (PDH geri dönüşümsüz). Başlar mitokondride, biter ER\'de.'}},
+
+glikojenoliz:{ad:'Glikojenoliz',renk:'#0f7f7a',yer:'Karaciğer, kas · sitozol',bas:['Glikojen (n)','','GLY'],a:[
+ {id:'go1',enz:'Glikojen fosforilaz',k:2,e:['-Pᵢ'],cof:['PLP (B6)'],reg:['+Fosforilasyon (fosforilaz kinaz)','+AMP, Ca²⁺ (kas)','-G6P, ATP (kas)','-Glukoz (karaciğer)','-İnsülin (PP1)'],u:['Glukoz-1-fosfat','G1P','G1P'],
+  dal:[['Dal kırıcı enzim','4-α-glukanotransferaz dal ucundaki 3 kalıntıyı taşır; α-1,6-glukozidaz dal noktasındaki tek glukozu SERBEST glukoz olarak koparır (~%10). Eksikliği Cori (Tip III).']],
+  n:'Hız kısıtlayıcı. Fosforoliz: bağ su ile değil Pᵢ ile kırılır, ATP harcanmadan fosforlu şeker çıkar. α-1,4 bağlarını dal noktasına 4 kalıntı kalana dek keser.\nKaskad: glukagon (karaciğer) / epinefrin (karaciğer + kas) → GPCR → adenilat siklaz → cAMP → PKA → fosforilaz kinaz → fosforilaz b → a (aktif). Kasta Ca²⁺ fosforilaz kinazı, AMP doğrudan fosforilazı açar. İnsülin PP1 ile defosforiller, kapatır.\nMcArdle (Tip V, kas fosforilazı): egzersiz intoleransı, kramp, egzersizle laktat yükselmez. Hers (Tip VI, karaciğer fosforilazı).'},
+ {id:'go2',enz:'Fosfoglukomutaz',r:1,u:['Glukoz-6-fosfat','G6P','G6P'],n:'Karaciğerde G6P, glukoz-6-fosfataz ile glukoza çevrilip kana verilir. Kasta glukoz-6-fosfataz yok: G6P glikolize girer, kas glikojeni yalnız kasın kendisi için.'}],
+ oz:{d:'Glikojen(n) + Pᵢ → Glikojen(n−1) + Glukoz-1-P',t:[['Fosforoliz','ATP harcanmaz'],['Kasta glikolize giren kalıntı','net 3 ATP']],n:'Glukagon yalnız karaciğerde, epinefrin karaciğer ve kasta etkili. İkinci haberci cAMP.'}},
+
+glikojenez:{ad:'Glikojenez',renk:'#2f9e5a',yer:'Karaciğer, kas · sitozol',bas:['Glukoz-6-fosfat','G6P','G6P'],a:[
+ {id:'ge1',enz:'Fosfoglukomutaz',r:1,u:['Glukoz-1-fosfat','G1P','G1P']},
+ {id:'ge2',enz:'UDP-glukoz pirofosforilaz',e:['-UTP','+PPᵢ'],u:['UDP-glukoz','','UDPG'],n:'Aktif glukoz vericisi oluşur. PPᵢ hemen pirofosfatazla 2 Pᵢ\'ye yıkılır: tepkime fiilen geri dönüşümsüz olur.'},
+ {id:'ge3',enz:'Glikojen sentaz',k:2,e:['+UDP'],reg:['+İnsülin (PP1)','+G6P','-Glukagon, epinefrin (PKA)','-GSK-3'],u:['Glikojen (n+1)','','GLY'],
+  dal:[['Dallandırıcı enzim','6–8 kalıntılık parçayı α-1,6 bağıyla yan dala taşır (4:6 transferaz). Eksikliği Andersen (Tip IV).']],
+  n:'Hız kısıtlayıcı; mevcut zincirin ucuna α-1,4 bağıyla ekler (başlangıç için glikojenin primeri gerekir).\nFosforilazın tam tersi: fosforlanınca KAPANIR, defosforlanınca açılır. İnsülin PP1\'i açar, GSK-3\'ü kapatır.'}],
+ oz:{d:'Glukoz-6-P + UTP + Glikojen(n) → Glikojen(n+1) + UDP + 2 Pᵢ',t:[['Kalıntı başına','1 UTP'],['Glukozdan başlarsa','2 yüksek enerjili fosfat']],n:'Karaciğer kan şekeri için, kas yalnız kendisi için depolar.'}},
+
+ppp:{ad:'Pentoz fosfat yolu',kisa:'PFY (PPP)',renk:'#8a37b8',yer:'Sitozol · karaciğer, adipoz, eritrosit, adrenal',bas:['Glukoz-6-fosfat','G6P','G6P'],a:[
+ {id:'pp1',faz:'Oksidatif faz · geri dönüşümsüz',enz:'Glukoz-6-fosfat dehidrogenaz (G6PD)',k:2,e:['+NADPH'],reg:['-NADPH','+NADP⁺','+İnsülin (sentez)'],u:['6-Fosfoglukonolakton','','PGL'],
+  n:'Hız kısıtlayıcı; asıl düzenleyici NADPH/NADP⁺ oranı.\nG6PD eksikliği (X\'e bağlı, en sık enzim eksikliği): eritrositte NADPH düşer, glutatyon indirgenemez. Oksidan strese (bakla, primakin, sülfonamid, dapson, enfeksiyon) hemolizle yanıt. Yaymada Heinz cisimcikleri ve "ısırılmış" hücreler (dalak makrofajları çıkarır).'},
+ {id:'pp2',enz:'Laktonaz',u:['6-Fosfoglukonat','','PGN']},
+ {id:'pp3',enz:'6-Fosfoglukonat dehidrogenaz',e:['+NADPH','+CO₂'],u:['Ribuloz-5-fosfat','Ru-5-P','RU5P']},
+ {id:'pp4',faz:'Oksidatif olmayan faz · geri dönüşümlü',enz:'İzomeraz / epimeraz',r:1,u:['Riboz-5-P · Ksiluloz-5-P','','R5P'],dal:[['Nükleotit sentezi','Riboz-5-P → PRPP → pürin ve pirimidin nükleotitleri.']]},
+ {id:'pp5',enz:'Transketolaz + transaldolaz',r:1,cof:['TPP (B1) · transketolaz'],u:['Fruktoz-6-P + Gliseraldehit-3-P','glikolize döner','F6P'],n:'Fazla pentozları glikoliz ara ürünlerine çevirir; hücre NADPH mı riboz mu istiyorsa yön ona göre değişir.\nEritrosit transketolaz aktivitesi tiamin (B1) durumunu ölçmek için kullanılır.'}],
+ oz:{d:'G6P + 2 NADP⁺ + H₂O → Ribuloz-5-P + 2 NADPH + CO₂',t:[['NADPH (G6PD, 6-PGD)','2'],['ATP','ne üretilir ne harcanır'],['Ürün','Riboz-5-P']],n:'NADPH nereye: glutatyon redüktaz (eritrosit), yağ asidi ve kolesterol sentezi, fagositte NADPH oksidaz (solunumsal patlama), sitokrom P450.'}},
+
+fruktoz:{ad:'Fruktoz girişi',kisa:'Fruktoz',renk:'#a0611a',yer:'Karaciğer',bas:['Fruktoz','','FRU'],a:[
+ {id:'fr1',enz:'Fruktokinaz',k:1,e:['-ATP'],u:['Fruktoz-1-fosfat','F1P','F1P'],n:'Karaciğerde, Km çok düşük: fruktoz hızla hapsedilir. Eksikliği esansiyel fruktozüri (iyi huylu, idrarda fruktoz).'},
+ {id:'fr2',enz:'Aldolaz B',u:['DHAP + Gliseraldehit','','FTRI'],n:'Eksikliği herediter fruktoz intoleransı: F1P birikir, Pᵢ tükenir, ATP düşer; glikojenoliz ve glukoneogenez durur. Fruktoz/sakaroz sonrası hipoglisemi, kusma, karaciğer hasarı.'},
+ {id:'fr3',enz:'Trioz kinaz',e:['-ATP'],u:['Gliseraldehit-3-fosfat','G3P','G3P'],n:'Fruktoz PFK-1\'i atlayarak glikolize girer: hız kısıtlayıcı basamaktan kaçtığı için yıkımı hızlı ve az düzenlidir (fazlası yağa gider, ürik asit artar).'}],
+ oz:{d:'Fruktoz + 2 ATP → DHAP + Gliseraldehit-3-P',t:[['Atlanan basamak','PFK-1']],n:'Kas ve adipozda heksokinaz fruktozu doğrudan F6P\'ye çevirir.\nSorbitol yolu: glukoz → (aldoz redüktaz, NADPH) sorbitol → (sorbitol dehidrogenaz) fruktoz. Lens, sinir ve glomerülde sorbitol DH az olduğundan hiperglisemide sorbitol birikir: diyabetik katarakt, nöropati, nefropati.'}},
+
+galaktoz:{ad:'Galaktoz girişi',kisa:'Galaktoz',renk:'#6a55d8',yer:'Karaciğer',bas:['Galaktoz','','GAL'],a:[
+ {id:'ga1',enz:'Galaktokinaz',e:['-ATP'],u:['Galaktoz-1-fosfat','Gal-1-P','GAL1P'],n:'Eksikliğinde galaktoz aldoz redüktazla galaktitole döner: erken katarakt.'},
+ {id:'ga2',enz:'Gal-1-P üridiltransferaz (GALT)',k:1,e:['-UDP-glukoz','+UDP-galaktoz'],u:['Glukoz-1-fosfat','G1P','G1P'],n:'Eksikliği klasik galaktozemi: Gal-1-P birikir. Kusma, sarılık, hepatomegali, katarakt, zekâ geriliği, E. coli sepsisi. Tedavi: diyetten laktoz/galaktoz çıkarmak.\nUDP-galaktoz 4-epimeraz, UDP-galaktozu UDP-glukoza geri çevirir.'},
+ {id:'ga3',enz:'Fosfoglukomutaz',r:1,u:['Glukoz-6-fosfat','G6P','G6P']}],
+ oz:{d:'Galaktoz + ATP → Glukoz-6-P',t:[],n:'Laktoz = galaktoz + glukoz.'}}
+};
+var ORDER = ['glikoliz','glukoneogenez','glikojenoliz','glikojenez','ppp','pdh','tca','laktat','fruktoz','galaktoz'];
+var POT = {gl6:1,gl9:1,gl10:1,tc4:1,tc6:1,gn1:1,gn2:1,go1:1,pp1:1,pd1:1,ga2:1,fr2:1};
+
+var DNA = [
+ {id:'dn1',ad:['DnaA','ORC'],kisa:'Ori tanıma',f:'Replikasyon orijinine bağlanır, açılmayı başlatır.',n:'Prokaryotta tek ori (oriC), ökaryotta binlerce ori. Ökaryotta ORC + Cdc6 + Cdt1, G1\'de MCM helikazını DNA\'ya yükler ("lisanslama"); S fazında her ori yalnız bir kez ateşlenir, DNA bir kez kopyalanır.'},
+ {id:'dn2',ad:['Helikaz (DnaB)','Helikaz (MCM2-7)'],kisa:'Helikaz',f:'ATP harcayarak baz çiftleri arasındaki hidrojen bağlarını kırar, çatalı açar.',n:'Prokaryotta DnaB\'yi DnaC yükler. Ökaryotta aktif helikaz CMG kompleksidir (Cdc45 + MCM + GINS).'},
+ {id:'dn3',ad:['SSB','RPA'],kisa:'Tek zincir bağlayıcı protein',f:'Açılan tek zincirleri kaplar; yeniden eşleşmeyi ve nükleaz yıkımını önler.',n:'Enzim değildir, katalitik aktivitesi yok; yapısal koruyucu proteindir.'},
+ {id:'dn4',ad:['DNA giraz (Topo II)','Topoizomeraz I / II'],kisa:'Topoizomeraz',f:'Çatalın önünde biriken süper sarmal gerilimi kesip-bağlayarak giderir.',n:'Topo I tek zinciri keser (ATP gerekmez), Topo II çift zinciri keser (ATP gerekir).\nİlaçlar: florokinolonlar (bakteri giraz, Topo IV), irinotekan/topotekan (Topo I), etoposid ve doksorubisin (Topo II).'},
+ {id:'dn5',ad:['Primaz (DnaG)','Pol α-primaz'],kisa:'Primaz',f:'Kalıba ~10 nükleotitlik RNA primer yazar: polimerazın ihtiyaç duyduğu serbest 3\'-OH ucunu verir.',n:'DNA polimeraz sıfırdan başlayamaz, ancak var olan bir 3\'-OH ucuna ekleme yapar. Öncü zincire bir primer yeter; kesintili zincirde her Okazaki parçası için yeni primer gerekir.'},
+ {id:'dn6',ad:['β-kıskaç','PCNA'],kisa:'Kayan kıskaç',f:'Polimerazı halka gibi DNA\'ya bağlar; düşmeden binlerce nükleotit eklemesini (prosesivite) sağlar.',n:'Kıskacı DNA\'ya yükleyen: γ-kompleksi (prokaryot) / RFC (ökaryot), ATP harcar. PCNA hücre çoğalma belirteci olarak da kullanılır.'},
+ {id:'dn7',ad:['DNA Pol III','DNA Pol ε'],kisa:'Öncü zincir',f:'Çatala doğru, kesintisiz 5\'→3\' sentez.',n:'Tüm DNA polimerazlar yalnız 5\'→3\' yönünde sentezler, kalıbı 3\'→5\' okur.\n3\'→5\' ekzonükleaz aktivitesiyle yanlış eklenen nükleotidi geri alır: düzeltme okuması (proofreading).'},
+ {id:'dn8',ad:['DNA Pol III','DNA Pol δ'],kisa:'Kesintili zincir · Okazaki',f:'Çataldan uzağa doğru, primerden primere kısa parçalar halinde sentez.',n:'Okazaki parçası: prokaryotta 1000–2000, ökaryotta 100–200 nükleotit. Kesintili zincirin kalıbı çatalın açılma yönüne ters durduğu için parça parça yazılır.'},
+ {id:'dn9',ad:['DNA Pol I','RNaz H + FEN1'],kisa:'Primer çıkarma',f:'RNA primerleri söker, yerini DNA ile doldurur.',n:'Pol I\'in 5\'→3\' ekzonükleaz aktivitesi primeri keserken boşluğu DNA ile doldurur (çentik çevirisi). Ökaryotta RNaz H ve FEN1 keser, Pol δ doldurur.'},
+ {id:'dn10',ad:['DNA ligaz (NAD⁺)','DNA ligaz I (ATP)'],kisa:'Ligaz',f:'Okazaki parçaları arasındaki son fosfodiester bağını kurar, çentiği kapatır.',n:'Ligaz durursa kesintili zincir parçalı kalır, öncü zincir neredeyse etkilenmez.'},
+ {id:'dn11',ad:[null,'Telomeraz'],kisa:'Telomeraz',f:'Kendi RNA kalıbıyla (TTAGGG) kromozom ucunu uzatan ters transkriptaz.',n:'Kesintili zincirin en ucundaki son primer çıkınca yeri doldurulamaz: her bölünmede uç kısalır (son replikasyon sorunu).\nTelomeraz kök, germ ve kanser hücrelerinde aktif; somatik hücrelerde düşük veya yok. Prokaryot kromozomu dairesel olduğu için bu sorun yok.'}
+];
+
+/* ---------- durum ---------- */
+var LAYS = [['met','Ürünler'],['enz','Enzimler'],['en','ATP · NADH'],['cof','Kofaktörler'],['reg','Düzenleyiciler']];
+var st = {p:'glikoliz',att:[],show:{met:1,enz:1,en:1,cof:1,reg:1},mode:'tam',exam:1,dna:{s:11,eu:1,names:1}};
+try{var sv=JSON.parse(localStorage.getItem('nz-yolak')||'null');if(sv){for(var k in sv)st[k]=sv[k];}}catch(e){}
+var opened = [];           // açılmış bant id'leri, açılış sırasıyla
+var openSet = {};
+function save(){try{localStorage.setItem('nz-yolak',JSON.stringify(st));}catch(e){}}
+
+/* ---------- yardımcılar ---------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function $(id){return document.getElementById(id);}
+function startCode(p){return P[p].bas[2];}
+function endCode(p){var a=P[p].a;return a[a.length-1].u[2];}
+function codesOf(p){var c=[startCode(p)];P[p].a.forEach(function(s){c.push(s.u[2]);});return c;}
+function exN(id){var l=EX[id];if(!l)return 0;var n=0;l.forEach(function(q){n+=(QD[q]?QD[q][3]:1)||1;});return n;}
+function enCls(t){if(/NADPH|NADP/.test(t))return 'e-nadph';if(/NAD|FAD/.test(t))return 'e-nadh';if(/ATP|GTP|UTP|UDP/.test(t))return 'e-atp';return 'e-gas';}
+function chip(s,base){var sg=s.charAt(0),t=s.slice(1);
+  if(base==='reg')return '<span class="c '+(sg==='+'?'p':'m')+'">'+(sg==='+'?'⊕ ':'⊖ ')+esc(t)+'</span>';
+  var cls=enCls(t);return '<span class="c '+cls+(sg==='-'?' in':'')+'">'+(sg==='-'?'− ':'+ ')+esc(t)+'</span>';}
+function mk(id){ // bant durumu
+  var lay=id.split(':')[1];
+  return (!st.show[lay] && !openSet[id]) ? ' mk hid' : ' mk';}
+
+/* ---------- metabolizma çizimi ---------- */
+var placed, placedAt;
+function where(){ // eklenen yolakların hangi düğüme bağlanacağını hesapla
+  placed={};placedAt={};var seen={};seen[st.p]=1;
+  var queue=[st.p];var nodes=[]; // [kod, yolak]
+  function addNodes(p){codesOf(p).forEach(function(c){nodes.push([c,p]);});}
+  addNodes(st.p);
+  var changed=true,guard=0;
+  while(changed&&guard++<10){changed=false;
+    st.att.forEach(function(q){if(seen[q]||!P[q])return;
+      var sc=startCode(q),ec=endCode(q),hit=null,dir=null;
+      for(var i=0;i<nodes.length;i++){if(nodes[i][0]===sc){hit=nodes[i];dir='out';break;}}
+      if(!hit)for(i=0;i<nodes.length;i++){if(nodes[i][0]===ec){hit=nodes[i];dir='in';break;}}
+      if(hit){seen[q]=1;placed[q]={code:hit[0],host:hit[1],dir:dir};(placedAt[hit[1]+'|'+hit[0]]=placedAt[hit[1]+'|'+hit[0]]||[]).push(q);addNodes(q);changed=true;}
+    });
+  }
+  st.att=st.att.filter(function(q){return placed[q];});
+  return seen;
+}
+function candidates(host,code,shown){ // bu düğümden açılabilecek yolaklar
+  var out=[];
+  ORDER.forEach(function(q){if(q===host||(shown[q]&&!(placed[q]&&placed[q].host===host&&placed[q].code===code)))return;
+    var hostCodes=codesOf(host);
+    if(startCode(q)===code)out.push([q,'out']);
+    else if(endCode(q)===code&&hostCodes.indexOf(startCode(q))<0)out.push([q,'in']);
+  });
+  return out;
+}
+function metHTML(p,label,ab,code,id,shown,noMask,extra){
+  var br=candidates(p,code,shown);
+  var h='<div class="mrow"><button type="button" class="met'+(br.length?' br':'')+(noMask?'':mk(id))+'" data-id="'+id+'" data-met="'+esc(label)+'">'+esc(label)+(ab?' <span class="ab">'+esc(ab)+'</span>':'')+'</button>'+(extra||'')+'</div>';
+  if(br.length){h+='<div class="brs">';br.forEach(function(b){var q=b[0],on=placed[q]&&placed[q].host===p&&placed[q].code===code;
+    h+='<button type="button" class="bc" style="--bc:'+P[q].renk+'" data-tog="'+q+'" aria-pressed="'+(on?'true':'false')+'">'+(b[1]==='out'?'↳ ':'↰ ')+esc(P[q].kisa||P[q].ad)+(on?' ✕':'')+'</button>';});h+='</div>';}
+  return h;
+}
+function blocksAt(p,code,dir,shown){
+  var l=placedAt[p+'|'+code]||[],h='';
+  l.forEach(function(q){if(placed[q].dir===dir)h+=pathHTML(q,shown,placed[q]);});
+  return h;
+}
+function stepHTML(p,s,shown){
+  var base=p+'.'+s.id,ozHot=(s.e||[]).some(function(x){return x.charAt(0)==='+'&&/ATP|GTP|NADH|NADPH|FADH/.test(x);});
+  var dim=!(s.k||ozHot);
+  var h='';
+  if(s.faz)h+='<div class="faz">'+esc(s.faz)+'</div>';
+  h+='<div class="lnk'+(dim?' dim':'')+(ozHot?' hot':'')+'"><div class="arw'+(s.k?' k':'')+(s.r?' rev':'')+'">'+(s.r?'<span class="rv">⇅</span>':'')+'</div><div class="side">';
+  var n=exN(s.id),xb=n?'<span class="xb r" data-x="'+s.id+'" title="Sınavda çıkmış">'+n+'!</span>':(POT[s.id]?'<span class="xb o" data-x="'+s.id+'" title="Potansiyel">!</span>':'');
+  h+='<div><button type="button" class="enz'+(s.k?' k'+s.k:'')+mk(base+':enz')+'" data-id="'+base+':enz" data-step="'+p+'|'+s.id+'">'+esc(s.enz)+(s.k===2?'<span class="rl">hız kısıtlayıcı</span>':'')+(s.n||s.dal?'<span class="i"></span>':'')+'</button>'+xb+(s.yer?' <span class="loc2">· '+esc(s.yer)+'</span>':'')+'</div>';
+  if(s.e&&s.e.length)h+='<div class="grp en-g'+mk(base+':en')+'" data-id="'+base+':en">'+s.e.map(function(x){return chip(x,'en');}).join('')+'</div>';
+  if(s.cof&&s.cof.length)h+='<div class="grp cof-g'+mk(base+':cof')+'" data-id="'+base+':cof">'+s.cof.map(function(x){return '<span class="c cof">'+esc(x)+'</span>';}).join('')+'</div>';
+  if(s.reg&&s.reg.length)h+='<div class="grp reg-g'+mk(base+':reg')+'" data-id="'+base+':reg">'+s.reg.map(function(x){return chip(x,'reg');}).join('')+'</div>';
+  if(s.dal)h+='<div class="chips dals">'+s.dal.map(function(d,i){return '<button type="button" class="c dal" data-dal="'+p+'|'+s.id+'|'+i+'">⤳ '+esc(d[0])+'</button>';}).join('')+'</div>';
+  h+='</div></div>';
+  return h;
+}
+function pathHTML(p,shown,pl){
+  var D=P[p],h='<section class="path'+(pl?' att':'')+'" style="--c:'+D.renk+'">';
+  h+='<div class="ph"><span class="t">'+esc(D.ad)+'</span><span class="loc">'+esc(D.yer)+'</span>'+(pl?'<button type="button" class="x" data-tog="'+p+'" aria-label="'+esc(D.ad)+' kapat">✕</button>':'')+'</div>';
+  var steps=D.a;
+  if(pl&&pl.dir==='out'){ // başlangıç düğümü ana yolakta zaten var
+    h+='<div class="join">↳ <b>'+esc(D.bas[0])+'</b> buradan devam eder</div>';
+  }else{
+    h+=metHTML(p,D.bas[0],D.bas[1],D.bas[2],p+'.0:met',shown,!pl);
+    h+=blocksAt(p,D.bas[2],'out',shown);
+  }
+  steps.forEach(function(s,i){
+    var last=i===steps.length-1;
+    var c=s.u[2];
+    h+=blocksAt(p,c,'in',shown);
+    h+=stepHTML(p,s,shown);
+    if(pl&&pl.dir==='in'&&last){h+='<div class="join">↰ <b>'+esc(s.u[0])+'</b>: ana şemadaki düğüme bağlanır</div>';}
+    else{h+=metHTML(p,s.u[0],s.u[1],c,p+'.'+s.id+':met',shown,false,s.x2?'<span class="x2">×2</span>':'');
+      h+=blocksAt(p,c,'out',shown);}
+  });
+  if(D.dongu)h+='<div class="loop">↻ Oksaloasetat yeni asetil-KoA ile tekrar sitrata</div>';
+  return h+'</section>';
+}
+function ozHTML(p){
+  var o=P[p].oz;if(!o)return '';
+  var tq=TOPQ[p]||0;
+  var body='<div class="eq">'+esc(o.d)+'</div>'+(o.t.length?'<table>'+o.t.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>':'')+'<p>'+esc(o.n).replace(/\n/g,'<br>')+'</p>'+(tq?'<p><button type="button" class="pill" data-allq="'+p+'">❗ Bu konudan çıkmış '+tq+' soru</button></p>':'');
+  if(st.mode==='ozet')return '<div class="oz" style="--c:'+P[p].renk+'"><h3>Özet: '+esc(P[p].ad)+'</h3>'+body+'</div>';
+  return '<div class="oz"><details><summary>Net denklem ve enerji: '+esc(P[p].ad)+'</summary>'+body+'</details></div>';
+}
+
+/* ---------- DNA çatalı ---------- */
+var forkSVG='';
+function dnaHTML(){
+  var D=st.dna,eu=D.eu,steps=DNA.filter(function(s){return eu||s.ad[0];});
+  var cur=Math.min(D.s,steps.length);
+  var h='<div class="ctl"><div class="seg" id="dEu"><button type="button" data-v="0" aria-pressed="'+(!eu)+'">Prokaryot</button><button type="button" data-v="1" aria-pressed="'+(!!eu)+'">Ökaryot</button></div>'+
+    '<div class="seg" id="dNm"><button type="button" data-v="1" aria-pressed="'+(!!D.names)+'">İsimler açık</button><button type="button" data-v="0" aria-pressed="'+(!D.names)+'">Bantlı</button></div>'+
+    '<button type="button" class="pill" id="exT2" aria-pressed="'+(!!st.exam)+'">❗ Sınav</button></div>';
+  h+='<div class="dna-wrap">'+forkSVG+'</div>';
+  h+='<ol class="steps">';
+  steps.forEach(function(s,i){var nm=s.ad[eu?1:0],n=exN(s.id),id='dna:'+s.id;
+    var hid=!D.names&&!openSet[id];
+    h+='<li class="st'+(i<cur?' on':'')+(i===cur-1?' cur':'')+'" data-go="'+(i+1)+'" data-sid="'+s.id+'"><span class="no">'+(i+1)+'</span><div><span class="kind">'+esc(s.kisa)+'</span><br><span class="nm mk'+(hid?' hid':'')+'" data-id="'+id+'">'+esc(nm)+'</span>'+(n?'<span class="xb r" data-x="'+s.id+'">'+n+'!</span>':(POT[s.id]?'<span class="xb o" data-x="'+s.id+'">!</span>':''))+'</div><span class="fn">'+esc(s.f)+'</span></li>';});
+  return h+'</ol>';
+}
+function buildFork(){
+  // basit, şematik replikasyon çatalı. g[data-s] = hangi adımda görünür
+  var T='var(--fg)',NEW='#3b6fe0',RNA='#d1453b';
+  function lab(s,x,y,w,txt){return '<g class="lab tg" data-sid="dn'+s+'" data-lab="dn'+s+'"><rect x="'+(x-w/2)+'" y="'+(y-8)+'" width="'+w+'" height="16" rx="8"/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" data-t="'+s+'">'+txt+'</text></g>';}
+  var s='<svg id="fork" viewBox="0 0 400 245" role="img" aria-label="Replikasyon çatalı şeması"><defs><pattern id="tp" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--tape)"/><rect width="4" height="8" fill="var(--tape2)"/></pattern>'+
+   '<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+NEW+'"/></marker></defs>';
+  // kapalı dupleks (adım 0-1)
+  s+='<g class="s" data-s="0" data-max="1"><line x1="12" y1="113" x2="392" y2="113" stroke="'+T+'" stroke-width="3"/><line x1="12" y1="137" x2="392" y2="137" stroke="'+T+'" stroke-width="3"/>';
+  for(var x=20;x<392;x+=12)s+='<line x1="'+x+'" y1="116" x2="'+x+'" y2="134" stroke="var(--line)" stroke-width="2"/>';
+  s+='<text x="200" y="165" text-anchor="middle" class="end">ori</text><line x1="200" y1="141" x2="200" y2="152" stroke="var(--muted)"/></g>';
+  // açık çatal (adım ≥2)
+  s+='<g class="s" data-s="2"><path d="M32 50 H178 L238 113 H392" fill="none" stroke="'+T+'" stroke-width="3"/><path d="M32 200 H178 L238 137 H392" fill="none" stroke="'+T+'" stroke-width="3"/>';
+  for(x=244;x<392;x+=12)s+='<line x1="'+x+'" y1="116" x2="'+x+'" y2="134" stroke="var(--line)" stroke-width="2"/>';
+  s+='<text x="22" y="47" class="end" text-anchor="end">3′</text><text x="22" y="205" class="end" text-anchor="end">5′</text><text x="396" y="108" class="end" text-anchor="end">5′</text><text x="396" y="152" class="end" text-anchor="end">3′</text>'+
+     '<text x="100" y="44" class="end">kalıp</text><text x="100" y="214" class="end">kalıp</text></g>';
+  // 1 ORC/DnaA
+  s+='<g class="s tg" data-s="1" data-max="1" data-sid="dn1"><ellipse class="pr" cx="200" cy="125" rx="26" ry="20" fill="#e8a33d" opacity=".9"/>'+lab(1,200,82,70,'')+'</g>';
+  // 2 helikaz
+  s+='<g class="s tg" data-s="2" data-sid="dn2"><polygon class="pr" points="238,107 250,113 250,137 238,143 226,137 226,113" fill="#e8a33d" stroke="#b07414" stroke-width="1.5"/>'+lab(2,300,170,78,'')+'</g>';
+  // 3 SSB
+  s+='<g class="s tg" data-s="3" data-sid="dn3"><circle class="pr" cx="196" cy="179" r="6" fill="#7bc47f"/><circle class="pr" cx="211" cy="165" r="6" fill="#7bc47f"/><circle class="pr" cx="158" cy="200" r="6" fill="#7bc47f"/><circle class="pr" cx="215" cy="88" r="6" fill="#7bc47f"/>'+lab(3,258,202,46,'')+'</g>';
+  // 4 topo
+  s+='<g class="s tg" data-s="4" data-sid="dn4"><ellipse class="pr" cx="320" cy="125" rx="15" ry="24" fill="#a78bfa" opacity=".9"/>'+lab(4,320,82,96,'')+'</g>';
+  // 5 primaz + primerler
+  s+='<g class="s" data-s="5"><line x1="36" y1="62" x2="52" y2="62" stroke="'+RNA+'" stroke-width="5" stroke-linecap="round"/><line x1="156" y1="188" x2="172" y2="188" stroke="'+RNA+'" stroke-width="5" stroke-linecap="round"/></g>';
+  s+='<g class="s tg" data-s="5" data-sid="dn5"><path class="pr" d="M160 194 q12 16 26 0 z" fill="#f08a7e"/>'+lab(5,190,232,92,'')+'</g>';
+  // 6 kıskaç
+  s+='<g class="s tg" data-s="6" data-sid="dn6"><circle class="pr" cx="150" cy="62" r="10" fill="none" stroke="#14b8a6" stroke-width="4"/><circle class="pr" cx="126" cy="188" r="10" fill="none" stroke="#14b8a6" stroke-width="4"/>'+lab(6,52,112,64,'')+'</g>';
+  // 7 öncü
+  s+='<g class="s" data-s="7"><line x1="52" y1="62" x2="160" y2="62" stroke="'+NEW+'" stroke-width="4" marker-end="url(#ah)"/></g>';
+  s+='<g class="s tg" data-s="7" data-sid="dn7"><rect class="pr" x="158" y="50" width="30" height="24" rx="9" fill="#60a5fa" opacity=".9"/>'+lab(7,110,88,84,'')+'</g>';
+  // 8 kesintili: eski parçalar (primerli) + yeni parça
+  s+='<g class="s" data-s="8"><g class="pm" data-max="8"><line x1="100" y1="188" x2="112" y2="188" stroke="'+RNA+'" stroke-width="5" stroke-linecap="round"/><line x1="44" y1="188" x2="56" y2="188" stroke="'+RNA+'" stroke-width="5" stroke-linecap="round"/></g>'+
+     '<line x1="112" y1="188" x2="60" y2="188" stroke="'+NEW+'" stroke-width="4" marker-end="url(#ah)"/><line x1="56" y1="188" x2="36" y2="188" stroke="'+NEW+'" stroke-width="4" marker-end="url(#ah)"/><line x1="156" y1="188" x2="122" y2="188" stroke="'+NEW+'" stroke-width="4" marker-end="url(#ah)"/></g>';
+  s+='<g class="s tg" data-s="8" data-sid="dn8"><rect class="pr" x="102" y="176" width="28" height="24" rx="9" fill="#60a5fa" opacity=".9"/><text x="34" y="226" class="end" text-anchor="middle">Okazaki</text>'+lab(8,168,160,84,'')+'</g>';
+  // 9 primer çıkarma
+  s+='<g class="s" data-s="9"><line x1="100" y1="188" x2="114" y2="188" stroke="'+NEW+'" stroke-width="4"/><line x1="44" y1="188" x2="58" y2="188" stroke="'+NEW+'" stroke-width="4"/><g data-max="9"><circle cx="58.5" cy="188" r="2.6" fill="var(--card)" stroke="var(--fg)"/><circle cx="114.5" cy="188" r="2.6" fill="var(--card)" stroke="var(--fg)"/></g></g>';
+  s+='<g class="s tg" data-s="9" data-max="9" data-sid="dn9"><path class="pr" d="M48 182 h20 v-14 h-20z" fill="#fbbf24"/>'+lab(9,60,140,96,'')+'</g>';
+  // 10 ligaz
+  s+='<g class="s tg" data-s="10" data-sid="dn10"><path class="pr" d="M106 172 l9 -12 l9 12 z" fill="#f472b6"/>'+lab(10,60,140,96,'')+'</g>';
+  // 11 telomeraz
+  s+='<g class="s" data-s="11" data-eu="1"><line x1="14" y1="50" x2="32" y2="50" stroke="#f59e0b" stroke-width="3" stroke-dasharray="3 2"/></g>';
+  s+='<g class="s tg" data-s="11" data-eu="1" data-sid="dn11"><rect class="pr" x="6" y="38" width="22" height="24" rx="8" fill="#f59e0b" opacity=".85"/>'+lab(11,48,16,70,'')+'</g>';
+  return s+'</svg>';
+}
+function paintFork(){
+  var svg=$('fork');if(!svg)return;
+  var D=st.dna,eu=D.eu,steps=DNA.filter(function(s){return eu||s.ad[0];}),cur=Math.min(D.s,steps.length);
+  // görünür adım numarası, DNA dizisindeki gerçek numaraya çevrilir
+  var realCur=cur?parseInt(steps[cur-1].id.slice(2),10):0;
+  svg.querySelectorAll('[data-s]').forEach(function(g){var s=+g.getAttribute('data-s'),mx=g.getAttribute('data-max');
+    var vis=realCur>=s&&(!mx||realCur<=+mx)&&(!g.hasAttribute('data-eu')||eu);
+    if(s===2&&realCur<2)vis=false;
+    if(s===0)vis=realCur<=1;
+    g.classList.toggle('off',!vis);g.classList.toggle('cur',s===realCur);});
+  svg.querySelectorAll('[data-max]').forEach(function(g){if(g.hasAttribute('data-s'))return;if(realCur>+g.getAttribute('data-max'))g.classList.add('off');else g.classList.remove('off');});
+  svg.querySelectorAll('.lab').forEach(function(l){var sid=l.getAttribute('data-lab'),d=DNA.filter(function(x){return x.id===sid;})[0],nm=d.ad[eu?1:0]||'';
+    var t=l.querySelector('text');t.textContent=nm;var w=Math.max(40,nm.length*6.2+16);var r=l.querySelector('rect');var x=+t.getAttribute('x');r.setAttribute('x',x-w/2);r.setAttribute('width',w);
+    var hid=!D.names&&!openSet['dna:'+sid];l.classList.toggle('hid',hid);
+    var n=exN(sid);var old=l.querySelector('.svx');if(old)old.remove();
+    if(st.exam&&(n||POT[sid])){var c=document.createElementNS('http://www.w3.org/2000/svg','g');c.setAttribute('class','svx');c.innerHTML='<circle cx="'+(x+w/2)+'" cy="'+(+t.getAttribute('y')-11)+'" r="7" fill="'+(n?'var(--no)':'var(--pot)')+'"/><text x="'+(x+w/2)+'" y="'+(+t.getAttribute('y')-7.5)+'" text-anchor="middle" style="fill:#fff;font-size:9px;font-weight:700">!</text>';l.appendChild(c);}
+  });
+}
+
+/* ---------- ana çizim ---------- */
+function render(){
+  var isDna=st.p==='dna';
+  document.body.classList.toggle('noexam',!st.exam);
+  $('paths').innerHTML=ORDER.map(function(p){var n=0;P[p].a.forEach(function(s){n+=exN(s.id);});
+    return '<button type="button" class="pill" style="--c:'+P[p].renk+'" data-p="'+p+'" aria-pressed="'+(st.p===p)+'"><span class="dot"></span>'+esc(P[p].kisa||P[p].ad)+'</button>';}).join('');
+  $('bio').innerHTML='<button type="button" class="pill" data-p="dna" aria-pressed="'+isDna+'"><span class="dot" style="background:#e8a33d"></span>DNA eşlenmesi</button>';
+  $('metaCtl').hidden=isDna;
+  if(isDna){
+    $('sub').textContent='Çatala proteinleri sırayla ekle. Proteinin üstüne bas: ne yaptığı ve sınavda nasıl sorulduğu.';
+    if(!forkSVG)forkSVG=buildFork();
+    $('main').innerHTML=dnaHTML();paintFork();
+    $('leg').innerHTML='<span><i class="sw" style="background:var(--fg)"></i>kalıp zincir</span><span><i class="sw" style="background:#3b6fe0"></i>yeni DNA</span><span><i class="sw" style="background:#d1453b"></i>RNA primer</span><span><i class="xb r" style="margin:0">!</i>sınavda çıkmış</span><span><i class="xb o" style="margin:0">!</i>potansiyel</span>';
+    updBar();return;
+  }
+  $('sub').textContent='Katman kapat, bantlar açılsın. Renkli halkalı düğümden başka yolak bağla.';
+  $('lays').innerHTML='<button type="button" class="pill" data-all="1" aria-pressed="'+LAYS.every(function(l){return st.show[l[0]];})+'">Hepsi</button>'+LAYS.map(function(l){return '<button type="button" class="pill" data-lay="'+l[0]+'" aria-pressed="'+(!!st.show[l[0]])+'">'+l[1]+'</button>';}).join('');
+  $('mode').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===st.mode);});
+  $('exT').setAttribute('aria-pressed',!!st.exam);
+  var shown=where();
+  // eklenebilir yolaklar
+  var adds=[];ORDER.forEach(function(q){if(shown[q])return;var ok=false;
+    Object.keys(shown).forEach(function(h){codesOf(h).forEach(function(c){if(startCode(q)===c||endCode(q)===c)ok=true;});});
+    if(ok)adds.push(q);});
+  $('adds').innerHTML=adds.map(function(q){return '<button type="button" class="pill add" style="--c:'+P[q].renk+'" data-add="'+q+'"><b>+</b> '+esc(P[q].kisa||P[q].ad)+'</button>';}).join('');
+  $('addWrap').hidden=!adds.length;
+  var h=ozHTML(st.p)+'<div id="dia" class="'+(st.mode==='ozet'?'ozet':'')+'">'+pathHTML(st.p,shown,null)+'</div>';
+  $('main').innerHTML=h;
+  $('leg').innerHTML='<span><i class="sw" style="background:var(--key);box-shadow:0 0 8px var(--key-glow)"></i>anahtar / geri dönüşümsüz</span><span>⇅ geri dönüşümlü</span><span><span class="c e-nadh">+ NADH</span> çıkan</span><span><span class="c e-atp in">− ATP</span> harcanan</span><span><span class="c cof">Kofaktör</span></span><span><span class="c p">⊕</span><span class="c m">⊖</span> düzenleyici</span><span><i class="xb r" style="margin:0">!</i>çıkmış</span><span><i class="xb o" style="margin:0">!</i>potansiyel</span>';
+  updBar();
+}
+function hiddenEls(){return Array.prototype.slice.call(document.querySelectorAll('#main .mk.hid'));}
+function updBar(){
+  var hid=hiddenEls().length;
+  if(st.p==='dna'){var steps=DNA.filter(function(s){return st.dna.eu||s.ad[0];});
+    $('cnt').textContent='Adım '+Math.min(st.dna.s,steps.length)+' / '+steps.length;
+    $('bNext').disabled=st.dna.s>=steps.length;$('bBack').disabled=st.dna.s<=0;$('bReset').disabled=false;return;}
+  $('cnt').textContent=hid?hid+' bant kapalı':(LAYS.some(function(l){return !st.show[l[0]];})?'Hepsi açıldı':'Bant yok');
+  $('bNext').disabled=!hid;$('bBack').disabled=!opened.length;$('bReset').disabled=!opened.length;
+}
+function reveal(el,scroll){var id=el.getAttribute('data-id');if(!id||openSet[id])return;openSet[id]=1;opened.push(id);el.classList.remove('hid');el.classList.add('pop');
+  if(scroll){var r=el.getBoundingClientRect();if(r.bottom>innerHeight-90||r.top<60)window.scrollBy({top:r.top-innerHeight*0.45,behavior:'smooth'});}
+  updBar();}
+
+/* ---------- alt sayfa (sheet) ---------- */
+function openSheet(html){$('shB').innerHTML=html;document.body.classList.add('open');$('shX').focus({preventScroll:true});}
+function closeSheet(){document.body.classList.remove('open');}
+function qList(ids,title){
+  if(!ids||!ids.length)return '';
+  var h='<h4>'+(title||'Sınavda nasıl soruldu')+'</h4>';
+  ids.forEach(function(q){var d=QD[q];if(!d)return;h+='<div class="qz"><div>'+esc(d[0])+'</div><div class="src">'+esc(d[2])+(d[3]>1?' · '+d[3]+' kez':'')+'</div>'+(d[1]?'<div class="ans hid" data-ans="'+esc(d[1])+'">Cevabı göster</div>':'')+'</div>';});
+  return h;
+}
+function stepSheet(p,sid){
+  var s=P[p].a.filter(function(x){return x.id===sid;})[0];if(!s)return;
+  var tags=[];if(s.k===2)tags.push('<span class="c e-atp">Hız kısıtlayıcı</span>');else if(s.k)tags.push('<span class="c e-atp">Anahtar · geri dönüşümsüz</span>');if(s.r)tags.push('<span class="c e-gas">Geri dönüşümlü</span>');if(s.yer)tags.push('<span class="c e-gas">'+esc(s.yer)+'</span>');
+  if(!exN(sid)&&POT[sid])tags.push('<span class="c" style="background:var(--pot-soft);color:var(--pot)">Potansiyel soru</span>');
+  var prev=P[p].a.indexOf(s)?P[p].a[P[p].a.indexOf(s)-1].u[0]:P[p].bas[0];
+  var h='<h2>'+esc(s.enz)+'</h2><p style="color:var(--muted);font-size:.88rem">'+esc(prev)+' → '+esc(s.u[0])+' · '+esc(P[p].ad)+'</p><div class="tagr">'+tags.join('')+'</div>';
+  if(s.e)h+='<h4>Harcanan / çıkan</h4><div class="tagr">'+s.e.map(function(x){return chip(x,'en');}).join('')+'</div>';
+  if(s.cof)h+='<h4>Kofaktör</h4><div class="tagr">'+s.cof.map(function(x){return '<span class="c cof">'+esc(x)+'</span>';}).join('')+'</div>';
+  if(s.reg)h+='<h4>Düzenleme</h4><div class="tagr">'+s.reg.map(function(x){return chip(x,'reg');}).join('')+'</div>';
+  if(s.n)h+='<h4>Bilmen gereken</h4>'+s.n.split('\n').map(function(x){return '<p>'+esc(x)+'</p>';}).join('');
+  if(s.dal)s.dal.forEach(function(d){h+='<h4>⤳ '+esc(d[0])+'</h4><p>'+esc(d[1])+'</p>';});
+  h+=qList(EX[sid]);
+  openSheet(h);
+}
+
+/* ---------- olaylar ---------- */
+document.addEventListener('click',function(ev){
+  var t=ev.target,b;
+  if((b=t.closest('.ans.hid'))){b.textContent='Doğru cevap: '+b.getAttribute('data-ans');b.classList.remove('hid');return;}
+  if(t.closest('#sheet'))return;
+  if((b=t.closest('.xb'))){var sid=b.getAttribute('data-x');
+    if(sid.indexOf('dn')===0){dnaSheet(sid);return;}
+    var p=null;ORDER.forEach(function(q){P[q].a.forEach(function(s){if(s.id===sid)p=q;});});stepSheet(p,sid);return;}
+  if((b=t.closest('.mk.hid'))){reveal(b,false);if(b.closest('.st'))ev.stopPropagation();return;}
+  if((b=t.closest('[data-p]'))){var np=b.getAttribute('data-p');if(np!==st.p){st.p=np;st.att=[];opened=[];openSet={};save();render();window.scrollTo({top:0});}return;}
+  if((b=t.closest('[data-lay]'))){var l=b.getAttribute('data-lay');st.show[l]=st.show[l]?0:1;if(!st.show[l]){opened=opened.filter(function(x){if(x.split(':')[1]===l){delete openSet[x];return false;}return true;});}save();render();return;}
+  if((b=t.closest('[data-all]'))){var all=LAYS.every(function(l){return st.show[l[0]];});LAYS.forEach(function(l){st.show[l[0]]=all?0:1;});opened=[];openSet={};save();render();return;}
+  if((b=t.closest('#mode button'))){st.mode=b.dataset.m;save();render();return;}
+  if((b=t.closest('#exT,#exT2'))){st.exam=st.exam?0:1;save();render();return;}
+  if((b=t.closest('[data-add]'))){var q=b.getAttribute('data-add');st.att.push(q);save();render();
+    setTimeout(function(){var e=document.querySelector('.att .x[data-tog="'+q+'"]');if(e)e.closest('.att').scrollIntoView({behavior:'smooth',block:'start'});},30);return;}
+  if((b=t.closest('[data-tog]'))){var q2=b.getAttribute('data-tog');var i=st.att.indexOf(q2);if(i>=0)st.att.splice(i,1);else st.att.push(q2);save();render();return;}
+  if((b=t.closest('[data-allq]'))){var pp=b.getAttribute('data-allq');var ids=[];var seen={};P[pp].a.forEach(function(s){(EX[s.id]||[]).forEach(function(x){if(!seen[x]){seen[x]=1;ids.push(x);}});});
+    (EX['top:'+pp]||[]).forEach(function(x){if(!seen[x]){seen[x]=1;ids.push(x);}});
+    openSheet('<h2>'+esc(P[pp].ad)+': çıkmış sorular</h2><p style="color:var(--muted);font-size:.88rem">2. Komite arşivinden, bu yolağın konusu.</p>'+qList(ids,' '));return;}
+  if((b=t.closest('[data-dal]'))){var a=b.getAttribute('data-dal').split('|');var s=P[a[0]].a.filter(function(x){return x.id===a[1];})[0];var d=s.dal[+a[2]];openSheet('<h2>⤳ '+esc(d[0])+'</h2><p>'+esc(d[1])+'</p>');return;}
+  if((b=t.closest('.enz[data-step]'))){var ps=b.getAttribute('data-step').split('|');stepSheet(ps[0],ps[1]);return;}
+  if((b=t.closest('.met'))){return;}
+  // DNA
+  if((b=t.closest('#dEu button'))){st.dna.eu=+b.dataset.v;var mx=DNA.filter(function(s){return st.dna.eu||s.ad[0];}).length;if(st.dna.s>mx)st.dna.s=mx;save();render();return;}
+  if((b=t.closest('#dNm button'))){st.dna.names=+b.dataset.v;openSet={};opened=[];save();render();return;}
+  if((b=t.closest('.st'))){st.dna.s=+b.getAttribute('data-go');save();render();return;}
+  if((b=t.closest('#fork .tg'))){var sd=b.getAttribute('data-sid');if(!st.dna.names&&!openSet['dna:'+sd]){openSet['dna:'+sd]=1;opened.push('dna:'+sd);render();return;}dnaSheet(sd);return;}
+});
+function dnaSheet(sid){var s=DNA.filter(function(x){return x.id===sid;})[0];var eu=st.dna.eu;
+  var nm=s.ad[eu?1:0]||s.ad[1];var other=s.ad[eu?0:1];
+  var h='<h2>'+esc(nm)+'</h2><p style="color:var(--muted);font-size:.88rem">'+esc(s.kisa)+(other?' · '+(eu?'prokaryotta: ':'ökaryotta: ')+esc(other):'')+'</p><p>'+esc(s.f)+'</p>';
+  if(s.n)h+='<h4>Bilmen gereken</h4>'+s.n.split('\n').map(function(x){return '<p>'+esc(x)+'</p>';}).join('');
+  h+=qList(EX[sid]);openSheet(h);}
+$('scrim').addEventListener('click',closeSheet);$('shX').addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();
+  if(document.body.classList.contains('open'))return;
+  if(e.key==='ArrowRight'||e.key===' '&&e.target===document.body){e.preventDefault();$('bNext').click();}
+  if(e.key==='ArrowLeft'){$('bBack').click();}});
+$('bNext').addEventListener('click',function(){
+  if(st.p==='dna'){st.dna.s++;save();render();var c=document.querySelector('.st.cur');if(c&&c.getBoundingClientRect().bottom>innerHeight-80)c.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  var h=hiddenEls();if(h.length)reveal(h[0],true);});
+$('bBack').addEventListener('click',function(){
+  if(st.p==='dna'){st.dna.s=Math.max(0,st.dna.s-1);save();render();return;}
+  var id=opened.pop();if(!id)return;delete openSet[id];render();});
+$('bReset').addEventListener('click',function(){
+  if(st.p==='dna'){st.dna.s=0;save();render();return;}
+  opened=[];openSet={};render();window.scrollTo({top:0,behavior:'smooth'});});
+if(location.hash){var hp=location.hash.slice(1);if(P[hp]||hp==='dna'){st.p=hp;st.att=[];}}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body></html>
