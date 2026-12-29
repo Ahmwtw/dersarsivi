@@ -374,7 +374,7 @@ $('tList').onclick=function(){
 function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 $('exp').onclick=function(){
  var base=location.href.replace(/[^\/]*(#.*)?$/,'');
- function abs(h){return h.replace(/src="fig\//g,'src="'+base+'fig/').replace(/[\t\r\n]+/g,' ')}
+ function abs(h){return h.replace(/src="(fig|img)\//g,'src="'+base+'$1/').replace(/[\t\r\n]+/g,' ')}
  var rows=['#separator:tab','#html:true','#notetype:Basic','#deck:Dönem 2 Kurul 2::Çıkmışlar Tekrar','#guid column:1','#tags column:4'];
  Object.keys(R).forEach(function(id){var q=BY[id];if(!q)return;
   var f=q.q+(q.ib||[]).map(function(s){return '<img src="'+s+'">'}).join('');
