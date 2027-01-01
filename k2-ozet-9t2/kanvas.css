@@ -27,6 +27,7 @@ h1{font-size:calc(38*var(--u));line-height:1.05;letter-spacing:-.025em;font-weig
 .s>svg circle{fill:var(--ink);stroke:#fff;stroke-width:1.5}
 .git{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin:calc(16*var(--u)) calc(16*var(--u)) 0}.git a{display:flex;align-items:center;min-height:max(40px,calc(38*var(--u)));padding:0 .8em;background:#fff;border:calc(1.5*var(--u)) solid #a9b5bd;border-radius:99px;text-decoration:none;font-weight:600}
 .alt a{color:var(--el)}.ust{margin:0 calc(16*var(--u)) calc(14*var(--u))}
+.foto a,.foto img{display:block;width:100%;height:auto}.foto img{border-radius:calc(10*var(--u))}
 .sol{text-align:right}.sag{text-align:left}
 .or{transform:translateY(-50%)}.td{display:none!important}
 .n{font:400 1.28em/1.18 El,cursive;color:var(--el)}
@@ -43,6 +44,7 @@ h1{font-size:calc(38*var(--u));line-height:1.05;letter-spacing:-.025em;font-weig
 .son{margin:calc(50*var(--u)) calc(16*var(--u)) 0;color:var(--mut)}
 sup{font-size:.7em;line-height:0}sub{font-size:.72em;line-height:0}
 .d:focus-visible{outline:3px solid var(--el);outline-offset:3px}
+@media(max-width:699px){.pl{text-align:center}}
 @media(min-width:700px){
 .tm{display:none!important}.td{display:revert!important}
 :root{--u:min(100vw / 900,1.3px);--W:900}
