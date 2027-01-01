@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>GİS hormonları</title>
+<meta name="theme-color" content="#f8f9f8">
+<link rel="icon" href="../v2/icon-192.png">
+<link rel="stylesheet" href="kanvas.css?v=1">
+</head><body><main>
+<h1>GİS hormonları</h1>
+<p class="alt">Lokmanın peşinden in: mide çalıştırır, bağırsak frenler. Bir hormona dokun, yalnız onun bağları kalsın.</p>
+<section class="s" style="--h:660;--mh:840">
+<h2>Mideye yemek geldi.<span>Asit nasıl açılır, nasıl kapanır?</span></h2>
+<div class="d c" data-i="yem" style="--x:60;--y:125;--w:200;--mx:14;--my:92;--mw:140">peptit, aminoasit,<br>mide gerilmesi</div>
+<div class="d o" data-i="vag" style="--x:675;--y:112;--w:160;--mx:262;--my:96;--mw:112"><b>Vagus</b></div>
+<div class="d h" data-i="gas" style="--x:50;--y:285;--w:220;--mx:44;--my:236;--mw:156"><b>Gastrin</b><small>G hücresi, antrum</small></div>
+<div class="d h" data-i="his" style="--x:375;--y:285;--w:200;--mx:44;--my:432;--mw:156"><b>Histamin</b><small>ECL, parakrin</small></div>
+<div class="d o" data-i="par" style="--x:675;--y:285;--w:190;--mx:254;--my:432;--mw:126"><b>Pariyetal hücre</b><small>HCl salgılar</small></div>
+<div class="d h" data-i="som" style="--x:365;--y:500;--w:230;--mx:88;--my:620;--mw:200"><b>Somatostatin</b><small>D hücresi, parakrin<br>genel fren, HCl'yi de keser</small></div>
+<div class="d " data-i="g2" data-k="gas" style="--x:0;--y:430;--w:240;--mx:10;--my:738;--mw:370"><span class="tm">Gastrin ayrıca </span>mukozayı <span class="y">büyütür</span><span class="tm">, </span><br class="td">antrumu <span class="y">kasar</span></div>
+<div class="d n" data-i="n1" style="--x:640;--y:562;--w:250;--mx:20;--my:775;--mw:350">Atropin verince asit azalır ama sıfırlanmaz: GRP yolu açık.</div>
+<script type="text/plain" class="ok">
+yem b > gas t | y | <span class="y">uyarır</span> | .45
+d:vag l > gas t .8 | y | GRP ile <span class="y">uyarır</span> | .5 0 0 | .5
+m:vag b .2 > gas r .25 | y | GRP ile<br><span class="y">uyarır</span> | .55 2 -8
+d:vag b .7 > par t .65 | y | ACh ile <span class="y">uyarır</span><br>(atropin <span class="k">keser</span>) | .45
+m:vag b .7 > par t .6 | y | ACh ile<br><span class="y">uyarır</span><br>(atropin<br><span class="k">keser</span>) | .52
+d:gas r > his l | y | <span class="y">uyarır</span> | .47
+m:gas b > his t | y | <span class="y">uyarır</span>, asıl yol | .48
+his r > par l | y | H<sub>2</sub> | .45
+d:gas t .95 > par t .08 | z | doğrudan da, CCK<sub>2</sub> | .45 | .17
+m:gas r .8 > par t .2 | z | doğrudan<br>da | .6 -10 0
+par b > som r | y | pH düşünce<br><span class="y">uyarır</span> | .42 8 0
+som t > his b | k | <span class="k">baskılar</span> | .5
+d:som l > gas b .8 | k | <span class="k">baskılar</span> | .5
+m:som l > gas l .6 | k | <span class="k">baskılar</span> | .22 14 -8 | .165
+</script>
+</section>
+<div class="gec">asit, yağ ve protein duodenuma iner</div><section class="s" style="--h:780;--mh:870">
+<h2>Asit mi geldi, yağ mı?<span>İkizler: benzer iş, farklı uzmanlık</span></h2>
+<div class="d c" data-i="as" style="--x:110;--y:118;--w:220;--mx:14;--my:88;--mw:160">asit, pH &lt; 4,5</div>
+<div class="d c" data-i="yag" style="--x:570;--y:118;--w:220;--mx:216;--my:88;--mw:160">yağ ve protein</div>
+<div class="d h" data-i="sek" style="--x:90;--y:210;--w:260;--mx:10;--my:176;--mw:172"><b>Sekretin</b><small>S hücresi, cAMP ↑</small></div>
+<div class="d h" data-i="cck" style="--x:550;--y:210;--w:260;--mx:208;--my:176;--mw:172"><b>CCK</b><small>I hücresi, Ca²⁺ ↑</small></div>
+<div class="d o or" data-i="o1" data-k="sek cck" style="--x:375;--y:399;--w:150;--mx:146;--my:354;--mw:98"><b>mide</b></div>
+<div class="d sol or" data-i="l1" data-k="sek" style="--x:50;--y:399;--w:285;--mx:2;--my:354;--mw:130">asidi ve gastrini <span class="k">azaltır</span></div>
+<div class="d sag or" data-i="r1" data-k="cck" style="--x:565;--y:399;--w:290;--mx:258;--my:354;--mw:130">antrumu <span class="k">yavaşlatır</span>,<br>piloru <span class="y">sıkar</span></div>
+<div class="d o or" data-i="o2" data-k="sek cck" style="--x:375;--y:489;--w:150;--mx:146;--my:456;--mw:98"><b>pankreas</b></div>
+<div class="d sol or" data-i="l2" data-k="sek" style="--x:50;--y:489;--w:285;--mx:2;--my:456;--mw:130">kanaldan <b>su ve HCO₃⁻</b></div>
+<div class="d sag or" data-i="r2" data-k="cck" style="--x:565;--y:489;--w:290;--mx:258;--my:456;--mw:130">asinustan <b>enzim</b></div>
+<div class="d o or" data-i="o3" data-k="sek cck" style="--x:375;--y:579;--w:150;--mx:146;--my:552;--mw:98"><b>safra</b></div>
+<div class="d sol or" data-i="l3" data-k="sek" style="--x:50;--y:579;--w:285;--mx:2;--my:552;--mw:130">su ve HCO₃⁻ katar,<br>keseyi <span class="k">kasmaz</span></div>
+<div class="d sag or" data-i="r3" data-k="cck" style="--x:565;--y:579;--w:290;--mx:258;--my:552;--mw:130">keseyi <span class="y">kasar</span>,<br>Oddi'yi <span class="k">gevşetir</span></div>
+<div class="d o or" data-i="o4" data-k="sek cck" style="--x:375;--y:669;--w:150;--mx:146;--my:676;--mw:98"><b>bağırsak</b></div>
+<div class="d sol or" data-i="l4" data-k="sek" style="--x:50;--y:669;--w:285;--mx:2;--my:676;--mw:130">hareketi <span class="k">azaltır</span>*</div>
+<div class="d sag or" data-i="r4" data-k="cck" style="--x:565;--y:669;--w:290;--mx:258;--my:676;--mw:130">hareketi <span class="y">artırır</span>*</div>
+<div class="d n" data-i="n2" data-k="sek cck" style="--x:355;--y:300;--w:190;--mx:70;--my:274;--mw:250">ikisi de boşalmayı yavaşlatır</div>
+<div class="d n buyuk" data-i="n3" style="--x:90;--y:722;--w:720;--mx:20;--my:742;--mw:350">Sekretin safra salgılatır ama kasmaz. Kasan CCK!</div>
+<div class="d n" data-i="n4" style="--x:360;--y:140;--w:180;--mx:20;--my:822;--mw:350">HCO₃⁻ asidi nötrler, sekretin susar</div>
+<script type="text/plain" class="ok">
+as b > sek t | y | <span class="y">uyarır</span> | .42
+yag b > cck t | y | <span class="y">uyarır</span> | .42
+l1 r > o1 l | - |
+o1 r > r1 l | - |
+l2 r > o2 l | - |
+o2 r > r2 l | - |
+l3 r > o3 l | - |
+o3 r > r3 l | - |
+l4 r > o4 l | - |
+o4 r > r4 l | - |
+d:sek r > cck l | - | birbirini <span class="y">güçlendirir</span> | .5
+m:sek r > cck l | - |
+</script>
+</section>
+<div class="gec">şeker emiliyor, artan yağ ileuma iner</div><section class="s" style="--h:700;--mh:900">
+<h2>İnsüline kim haber verir?<span>İnkretinler: şekeri ağızdan alınca çalışırlar</span></h2>
+<div class="d c" data-i="glu" style="--x:90;--y:120;--w:180;--mx:10;--my:92;--mw:150">glukoz, yağ</div>
+<div class="d c" data-i="bes" style="--x:560;--y:120;--w:200;--mx:226;--my:92;--mw:150">besin</div>
+<div class="d h" data-i="gip" style="--x:60;--y:220;--w:240;--mx:8;--my:178;--mw:160"><b>GIP</b><small>K hücresi<br>duodenum, jejunum</small></div>
+<div class="d h" data-i="glp" style="--x:540;--y:220;--w:240;--mx:222;--my:178;--mw:160"><b>GLP-1</b><small>L hücresi<br>ileum, kolon</small></div>
+<div class="d o" data-i="ins" style="--x:330;--y:395;--w:170;--mx:14;--my:462;--mw:146"><b>İnsülin</b><small>glukoz yüksekse</small></div>
+<div class="d sag" data-i="faz" style="--x:650;--y:402;--w:230;--mx:236;--my:470;--mw:154">glukagonu <span class="k">azaltır</span><br>mideyi <span class="k">yavaşlatır</span><br>iştahı <span class="k">azaltır</span></div>
+<div class="d o" data-i="dpp" style="--x:345;--y:118;--w:140;--mx:139;--my:328;--mw:112"><b>DPP-4</b></div>
+<div class="d h" data-i="pyy" style="--x:590;--y:545;--w:240;--mx:195;--my:660;--mw:184"><b>Peptit YY</b><small>o da L hücresinden</small></div>
+<div class="d c" data-i="yil" style="--x:385;--y:566;--w:120;--mx:197;--my:582;--mw:180">ileuma kadar inen yağ</div>
+<div class="d " data-i="py2" data-k="pyy" style="--x:590;--y:655;--w:260;--mx:20;--my:676;--mw:160">mideyi <span class="k">yavaşlatır</span>,<br class="tm"> tok tutar</div>
+<div class="d n" data-i="n5" style="--x:40;--y:400;--w:250;--mx:12;--my:765;--mw:366">Damardan glukoz verince bağırsak görmez, inkretin çıkmaz, insülin az olur.</div>
+<div class="d n" data-i="n6" style="--x:40;--y:550;--w:260;--mx:12;--my:818;--mw:366">Şeker düşünce etkileri de düşer: tek başına hipoglisemi riski az. DPP-4 inhibitörü ikisinin de ömrünü uzatır.</div>
+<script type="text/plain" class="ok">
+glu b > gip t | y | <span class="y">uyarır</span> | .42
+bes b > glp t | y | <span class="y">uyarır</span> | .42
+d:gip b .7 > ins t .3 | y | <span class="y">artırır</span> | .45
+d:glp b .2 > ins t .7 | y | <span class="y">artırır</span> | .45
+m:gip b .35 > ins t .33 | y | <span class="y">artırır</span> | .45
+m:glp b .35 > ins r .4 | y | <span class="y">artırır</span> | .62 0 0
+d:glp b .75 > faz t .4 | y | fazlası var | .45
+m:glp b .75 > faz t .6 | y | fazlası var | .4
+d:dpp l > gip r .2 | k | <span class="k">parçalar</span> | .5 0 -14
+d:dpp r > glp l .2 | k | <span class="k">parçalar</span> | .5 0 -14
+d:yil r > pyy l | y | <span class="y">uyarır</span> | .45 0 -12
+m:yil b > pyy t | y | <span class="y">uyarır</span> | .42
+m:dpp t .15 > gip b .88 | k | <span class="k">parçalar</span> | .5 -2 0
+m:dpp t .85 > glp b .12 | k | <span class="k">parçalar</span> | .5 2 0
+</script>
+</section>
+<div class="gec">saatler geçti, mide boşaldı</div><section class="s" style="--h:600;--mh:850">
+<h2>Kim süpürür, kim acıktırır?<span>Yemek gelince ikisi de susar</span></h2>
+<div class="d c" data-i="ac" style="--x:100;--y:122;--w:90;--mx:125;--my:92;--mw:140">açlık</div>
+<div class="d h" data-i="mot" style="--x:40;--y:225;--w:210;--mx:10;--my:190;--mw:160"><b>Motilin</b><small>M hücresi<br>duodenum</small></div>
+<div class="d h" data-i="ghr" style="--x:335;--y:110;--w:210;--mx:218;--my:190;--mw:162"><b>Ghrelin</b><small>P/D₁ hücresi<br>mide fundusu</small></div>
+<div class="d " data-i="mmc" data-k="mot" style="--x:25;--y:385;--w:245;--mx:4;--my:372;--mw:150"><b>MMC faz III</b><br>90-120 dakikada bir mideden ileuma süpürür</div>
+<div class="d o" data-i="npy" style="--x:690;--y:120;--w:170;--mx:228;--my:372;--mw:142"><b>NPY / AgRP</b></div>
+<div class="d c" data-i="ist" style="--x:690;--y:275;--w:170;--mx:228;--my:496;--mw:142"><span style="font-size:1.5em;font-weight:800">iştah</span></div>
+<div class="d o" data-i="pom" style="--x:690;--y:410;--w:170;--mx:228;--my:622;--mw:142"><b>POMC / CART</b></div>
+<div class="d h" data-i="lep" style="--x:335;--y:395;--w:210;--mx:6;--my:604;--mw:134"><b>Leptin</b><small>yağ hücresi</small></div>
+<div class="d n" data-i="n7" style="--x:60;--y:520;--w:400;--mx:14;--my:716;--mw:362">Kısa süreli: ghrelin, CCK, PYY, GLP-1</div>
+<div class="d n" data-i="n8" style="--x:480;--y:520;--w:380;--mx:14;--my:752;--mw:362">Uzun süreli, yağ deposuna bakan: leptin, insülin</div>
+<script type="text/plain" class="ok">
+d:ac b > mot t | y | <span class="y">uyarır</span> | .42
+d:ac r > ghr l .3 | y | <span class="y">uyarır</span> | .47
+m:ac b .3 > mot t | y | <span class="y">uyarır</span> | .5
+m:ac b .7 > ghr t | y | <span class="y">uyarır</span> | .5
+mot b > mmc t | y | <span class="y">başlatır</span> | .42
+d:ghr r .4 > npy l | y | <span class="y">uyarır</span> | .45
+m:ghr b > npy t .5 | y | <span class="y">uyarır</span> | .45
+npy b > ist t | y | <span class="y">artırır</span> | .42
+pom t > ist b | k | <span class="k">azaltır</span> | .5
+lep r .6 > pom l .5 | y | <span class="y">uyarır</span> | .45 0 -2
+d:lep t .7 > npy l .8 | k | <span class="k">baskılar</span> | .5
+m:lep t .93 > npy l .75 | k | <span class="k">baskılar</span> | .3 | .4
+</script>
+</section>
+<div class="gec">bir de kana pek karışmayanlar</div><section class="s" style="--h:590;--mh:800">
+<h2>Bağırsağa suyu kim döker?<span>Sinirden ve lümenden gelen komşular</span></h2>
+<div class="d h" data-i="vip" style="--x:60;--y:215;--w:210;--mx:10;--my:92;--mw:160"><b>VIP</b><small>enterik nöron, cAMP ↑</small></div>
+<div class="d h" data-i="gua" style="--x:620;--y:215;--w:220;--mx:218;--my:92;--mw:162"><b>Guanilin</b><small>lümen, cGMP ↑</small></div>
+<div class="d o" data-i="su" style="--x:355;--y:235;--w:180;--mx:112;--my:266;--mw:166"><b>CFTR açılır</b><small>Cl⁻, HCO₃⁻ ve su lümene</small></div>
+<div class="d c" data-i="eco" style="--x:630;--y:105;--w:200;--mx:232;--my:388;--mw:150">E. coli'nin ısıya<br class="td"> dayanıklı toksini</div>
+<div class="d " data-i="vi2" data-k="vip" style="--x:40;--y:350;--w:250;--mx:6;--my:388;--mw:180">sfinkteri <span class="k">gevşetir</span><br>damarı <span class="y">genişletir</span><br>asidi <span class="k">azaltır</span></div>
+<div class="d c" data-i="ger" style="--x:345;--y:425;--w:200;--mx:10;--my:520;--mw:130">duvarın gerilmesi</div>
+<div class="d h" data-i="ser" style="--x:330;--y:505;--w:230;--mx:178;--my:500;--mw:200"><b>Serotonin</b><small>EC hücresi, ECL değil!</small></div>
+<div class="d o" data-i="per" style="--x:660;--y:515;--w:180;--mx:198;--my:632;--mw:160"><b>peristaltizm</b></div>
+<div class="d n" data-i="n9" style="--x:615;--y:345;--w:240;--mx:10;--my:720;--mw:366">İkisi de aynı kapıyı açar, fazlası sulu ishal.</div>
+<div class="d " data-i="n10" style="--x:40;--y:505;--w:240;--mx:6;--my:610;--mw:170"><b>Nörotensin</b>, N hücresi, ileum: yağ gelince mideyi <span class="k">yavaşlatır</span>*</div>
+<script type="text/plain" class="ok">
+d:vip r > su l | y | |
+d:gua l > su r | y | |
+m:vip b .6 > su t .25 | y | |
+m:gua b .4 > su t .75 | y | |
+d:eco b > gua t | y | taklit eder | .45
+m:eco t .7 > gua b .8 | y | taklit<br>eder | .5
+d:vip b > vi2 t | - |
+m:vip b .2 > vi2 t .3 | - |
+d:ger b > ser t | y | |
+m:ger r > ser l | y | |
+d:ser r > per l | y | <span class="y">başlatır</span> | .45
+m:ser b .5 > per t .5 | y | <span class="y">başlatır</span> | .42
+</script>
+</section>
+<div class="gec">hepsini motilite için bir kez daha topla</div><section class="s" style="--h:450;--mh:510">
+<h2>Kim hızlandırır, kim yavaşlatır?<span>Aynı hormon iki yerde zıt çalışabilir</span></h2>
+<div class="d o or" data-i="mb" style="--x:365;--y:185;--w:170;--mx:140;--my:180;--mw:110"><b>mide boşalması</b></div>
+<div class="d o or" data-i="ib" style="--x:365;--y:320;--w:170;--mx:140;--my:325;--mw:110"><b>bağırsak hareketi</b></div>
+<div class="d y sol" data-i="hz" style="--x:100;--y:95;--w:210;--mx:6;--my:86;--mw:106">hızlandırır</div>
+<div class="d k sag" data-i="yv" style="--x:590;--y:95;--w:210;--mx:280;--my:86;--mw:110">yavaşlatır</div>
+<div class="d c sol or" data-i="a1" style="--x:70;--y:185;--w:240;--mx:6;--my:180;--mw:106">gastrin<br>(hafif)</div>
+<div class="d c sag or" data-i="a2" style="--x:590;--y:185;--w:250;--mx:280;--my:180;--mw:108"><u>CCK</u><br>sekretin<br>GIP, GLP-1<br>PYY</div>
+<div class="d c sol or" data-i="a3" style="--x:50;--y:320;--w:260;--mx:6;--my:325;--mw:106"><u>CCK</u>*<br>gastrin*<br>motilin<br>serotonin</div>
+<div class="d c sag or" data-i="a4" style="--x:590;--y:320;--w:250;--mx:280;--my:325;--mw:108">sekretin*<br>VIP<br>glukagon*</div>
+<div class="d n buyuk" data-i="n11" style="--x:150;--y:395;--w:600;--mx:20;--my:424;--mw:350">CCK mideyi yavaşlatır, bağırsağı hızlandırır.</div>
+<script type="text/plain" class="ok">
+mb l > a1 r | y | |
+mb r > a2 l | y | |
+ib l > a3 r | y | |
+ib r > a4 l | y | |
+</script>
+</section>
+<p class="son">* slaytlarda yok, ders kitabı bilgisi.</p>
+</main><script src="kanvas.js?v=1"></script></body></html>
