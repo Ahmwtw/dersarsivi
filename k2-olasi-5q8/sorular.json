@@ -1,0 +1,852 @@
+[
+{
+"id": "G1",
+"ders": "GİS'e Giriş",
+"sl": [
+"giris_24"
+],
+"il": [
+"9c9adde0b9"
+],
+"q": "Miyenterik (Auerbach) pleksusun yeri ve temel görevi hangisinde doğru verilmiştir?",
+"o": [
+"Submukozada, salgı ve kan akımı",
+"Lamina propriada, besin emilimi",
+"Submukozada, motilite",
+"Sirküler ve longitudinal kas arasında, salgı ve kan akımı",
+"Sirküler ve longitudinal kas arasında, motilite"
+],
+"a": 4,
+"e": "Miyenterik: iki kas tabakasının arasında, <b>motilite</b>. Meissner: submukozada, <b>salgı ve kan akımı</b>.",
+"n": "Meissner soruldu, eşi olan Auerbach sorulmadı.",
+"yil": [
+"2023-24"
+]
+},
+{
+"id": "G2",
+"ders": "GİS'e Giriş",
+"sl": [
+"giris_28"
+],
+"il": [
+"f56cbb1ad7",
+"b23ec6845c",
+"15b8acb0ac",
+"c2aaa04c55"
+],
+"q": "Kolonun gerilmesi, ileum içeriğinin kolona boşalmasını yavaşlatır. Bu refleks aşağıdakilerden hangisidir?",
+"o": [
+"Kolonoileal refleks",
+"Duodenokolik refleks",
+"Enterogastrik refleks",
+"Gastrokolik refleks",
+"Gastroileal refleks"
+],
+"a": 0,
+"e": "Refleksin adı önce uyarının geldiği, sonra etkilenen yeri söyler. Kolon gerilir, <b>ileum</b> yavaşlar.",
+"n": "Aynı kalıpla önce enterogastrik, sonra gastrokolik soruldu. Sırada kolonoileal var.",
+"yil": [
+"2021-22",
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "F1",
+"ders": "Fonksiyonel Özellikler",
+"sl": [
+"fonk_14"
+],
+"il": [
+"3be19a09b8",
+"27bef67d3c",
+"0e86ad8a6c",
+"6c3573eea7",
+"76c2537f87",
+"ec73d1c6f9"
+],
+"q": "Gastrointestinal düz kasta dikensi (spike) potansiyellerin depolarizasyon fazından hangisi sorumludur?",
+"o": [
+"Ca²⁺ ile aktive olan K⁺ kanalları",
+"T-tipi Ca²⁺ kanalları",
+"Hızlı Na⁺ kanalları",
+"L-tipi Ca²⁺ kanalları",
+"Ca²⁺ ile uyarılan Cl⁻ kanalları"
+],
+"a": 3,
+"e": "Dikensi potansiyel: <b>L-tipi</b>. Yavaş dalga: <b>T-tipi</b>. Repolarizasyon K⁺ çıkışıyladır.",
+"n": "Yavaş dalganın kanalı 2024-25'te soruldu. Dikensinin kanalı sorulmadı.",
+"yil": [
+"2021-22",
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "F2",
+"ders": "Fonksiyonel Özellikler",
+"sl": [
+"fonk_11"
+],
+"il": [
+"76c2537f87",
+"6c3573eea7",
+"ec73d1c6f9",
+"0e86ad8a6c",
+"3be19a09b8"
+],
+"q": "Mide ve ince bağırsak düşünüldüğünde, bazal elektriksel ritim frekansı en yüksek olan bölüm hangisidir?",
+"o": [
+"Jejunum",
+"Duodenum",
+"Terminal ileum",
+"Mide korpusu",
+"Mide antrumu"
+],
+"a": 1,
+"e": "Mide 3-4/dk, <b>duodenum 12/dk</b>, terminal ileum 8-9/dk. İnce bağırsakta aşağı indikçe azalır. Kolonda tersine artar: çekum 9, sigmoid 16/dk.",
+"n": "Yavaş dalga üç yıl soruldu. Frekans yalnız şıklarda geçti.",
+"yil": [
+"2021-22",
+"2022-23",
+"2024-25"
+]
+},
+{
+"id": "F3",
+"ders": "Fonksiyonel Özellikler",
+"sl": [
+"fonk_18"
+],
+"il": [
+"6c3573eea7",
+"27bef67d3c"
+],
+"q": "Norepinefrin gastrointestinal düz kasın kasılmasını hangi yolla azaltır?",
+"o": [
+"Yavaş dalgaların frekansını artırarak",
+"Asetilkolin salınımını artırarak",
+"Membranı hiperpolarize ederek",
+"Hücre içi Ca²⁺ miktarını artırarak",
+"Membranı depolarize ederek"
+],
+"a": 2,
+"e": "Norepinefrin K⁺ çıkışını artırır, membran <b>hiperpolarize</b> olur, dikensi potansiyel azalır. Asetilkolin ve gerilme ise depolarize eder.",
+"n": "Yavaş dalga ve dikensi sorularında norepinefrin ile nöral etki hep şık oldu. Doğrudan kendisi sorulmadı.",
+"yil": [
+"2022-23",
+"2023-24"
+]
+},
+{
+"id": "F4",
+"ders": "Fonksiyonel Özellikler",
+"sl": [
+"fonk_28"
+],
+"il": [
+"d4d6eefb94",
+"50c0c28c4b",
+"62444a77c1"
+],
+"q": "Peristaltik hareket sırasında bolusun önünde (anal tarafında) hangisi gerçekleşir?",
+"o": [
+"Her iki kas tabakası da etkilenmez",
+"Sirküler ve longitudinal kas birlikte gevşer",
+"Sirküler kas kasılır, longitudinal kas gevşer",
+"Sirküler kas gevşer, longitudinal kas kasılır",
+"Sirküler ve longitudinal kas birlikte kasılır"
+],
+"a": 3,
+"e": "Önde (anal): sirküler <b>gevşer</b>, VIP ve NO. Arkada (oral): sirküler <b>kasılır</b>, asetilkolin ve P maddesi.",
+"n": "Önce anal tarafın, sonra oral tarafın transmiteri soruldu. Kasların ne yaptığı kaldı.",
+"yil": [
+"2021-22",
+"2022-23",
+"2024-25"
+]
+},
+{
+"id": "F5",
+"ders": "Fonksiyonel Özellikler",
+"sl": [
+"fonk_31",
+"fonk_32"
+],
+"il": [
+"b6b72d0edf"
+],
+"q": "Göç eden motor kompleks (MMC) ile ilgili hangisi yanlıştır?",
+"o": [
+"Mideden ileuma doğru ilerler",
+"Açlıkta görülür",
+"Yaklaşık 90-120 dakikada bir tekrarlar",
+"Motilin ile ilişkilidir",
+"Yemekten sonra şiddetlenir"
+],
+"a": 4,
+"e": "MMC <b>açlıkta</b> çalışır, yemekle <b>durur</b>.",
+"n": "Motilin 2023-24'te soruldu. MMC'nin özellikleri sorulmadı.",
+"yil": [
+"2023-24"
+]
+},
+{
+"id": "F6",
+"ders": "Fonksiyonel Özellikler",
+"sl": [
+"fonk_36"
+],
+"il": [],
+"q": "Doğumdan beri kabızlığı olan bir bebekte rektosigmoid bölge sürekli kasılı, üstündeki kolon ise genişlemiştir. Kasılı bölgede hangisi eksiktir?",
+"o": [
+"Enterokromafin hücreler",
+"Goblet hücreleri",
+"Enterik ganglion hücreleri",
+"Düz kas hücreleri",
+"Cajal hücreleri"
+],
+"a": 2,
+"e": "Hirschsprung hastalığı. Ganglion hücresi yoksa gevşeme de olmaz: segment <b>kasılı</b> kalır, üstü genişler.",
+"n": "Çıkmışta yok. Slaytta adı geçen hastalık ve vaka sorusuna uygun.",
+"yil": []
+},
+{
+"id": "A1",
+"ders": "Ağız ve Özefagus",
+"sl": [
+"agiz_15"
+],
+"il": [
+"69a5141201"
+],
+"q": "Tükürük akım hızı çok azaldığında, yüksek akım hızına göre tükürükte hangisi beklenir?",
+"o": [
+"K⁺ artar, Na⁺ ve Cl⁻ azalır",
+"K⁺ ve Cl⁻ artar, Na⁺ azalır",
+"K⁺, Na⁺ ve Cl⁻ birlikte azalır",
+"K⁺ azalır, Na⁺ ve Cl⁻ artar",
+"K⁺, Na⁺ ve Cl⁻ birlikte artar"
+],
+"a": 0,
+"e": "Tükürük yavaş akınca kanalda daha uzun kalır: Na⁺ ve Cl⁻ geri emilir, K⁺ salgılanır. Hızlı akımda tersi olur.",
+"n": "Yüksek akım 2024-25'te soruldu. Bu, aynı sorunun tersi.",
+"yil": [
+"2024-25"
+]
+},
+{
+"id": "A2",
+"ders": "Ağız ve Özefagus",
+"sl": [
+"agiz_13"
+],
+"il": [
+"a728f7d133",
+"b43bacd901"
+],
+"q": "Asinüsten izotonik salgılanan tükürüğün kanallarda hipotonik hale gelmesinin nedeni hangisidir?",
+"o": [
+"K⁺ ve HCO₃⁻'ün geri emilmesi",
+"NaCl'nin geri emilmesi, suyun izleyememesi",
+"Amilazın kanalda parçalanması",
+"Kanallardan lümene su salgılanması",
+"Kanallardan lümene NaCl salgılanması"
+],
+"a": 1,
+"e": "NaCl geri emilir ama kanal <b>suya az geçirgen</b> olduğu için su geride kalır.",
+"n": "Primer tükürük iki yıl soruldu. Kanal aşaması sorulmadı.",
+"yil": [
+"2021-22",
+"2022-23"
+]
+},
+{
+"id": "A3",
+"ders": "Ağız ve Özefagus",
+"sl": [
+"agiz_20"
+],
+"il": [
+"59385aad6c"
+],
+"q": "Bol, sulu ve proteinden fakir tükürük salgısını hangisi sağlar?",
+"o": [
+"Beta adrenerjik reseptörlerin uyarılması",
+"Muskarinik (M₃) reseptörlerin uyarılması",
+"Hücre içi cAMP'nin artması",
+"Vazoaktif intestinal peptid salınması",
+"Atropin uygulanması"
+],
+"a": 1,
+"e": "Sulu: M₃, α, P maddesi, <b>Ca²⁺ ↑</b>. Visköz: β, VIP, <b>cAMP ↑</b>.",
+"n": "Visköz tükürük 2023-24'te soruldu. Bu, öteki yarısı.",
+"yil": [
+"2023-24"
+]
+},
+{
+"id": "A4",
+"ders": "Ağız ve Özefagus",
+"sl": [
+"agiz_08"
+],
+"il": [
+"b43bacd901",
+"b852fb1140"
+],
+"q": "Tükürüğün bileşenleri ve görevleriyle ilgili hangi eşleştirme yanlıştır?",
+"o": [
+"Laktoferrin: bakteri çoğalmasını engeller",
+"Amilaz: nişastayı parçalar",
+"IgA: mukozal savunma sağlar",
+"Lizozim: demiri bağlar",
+"Lingual lipaz: yağ sindirimini başlatır"
+],
+"a": 3,
+"e": "Demiri bağlayan <b>laktoferrindir</b>. Lizozim bakteri duvarını parçalar.",
+"n": "IgA, lizozim ve laktoferrin 2022-23'te tek şıkta birlikte geçti.",
+"yil": [
+"2022-23",
+"2023-24"
+]
+},
+{
+"id": "A5",
+"ders": "Ağız ve Özefagus",
+"sl": [
+"agiz_34"
+],
+"il": [
+"af7054c533",
+"bea95e9752"
+],
+"q": "Yutma güçlüğü olan bir hastada alt özefagus sfinkteri yutma sırasında gevşemiyor. En olası neden hangisidir?",
+"o": [
+"Mide asit salgısının artması",
+"Nitrik oksit salınımının artması",
+"Miyenterik pleksustaki inhibitör nöronların kaybı",
+"Miyenterik pleksustaki eksitatör nöronların kaybı",
+"VIP salınımının artması"
+],
+"a": 2,
+"e": "Akalazya. Gevşeten nöronlar (VIP, NO) kaybolunca sfinkter <b>kapalı</b> kalır. Reflü ise fazla gevşemeyle olur.",
+"n": "Sfinkteri gevşeten madde 2023-24'te, yanlış bilgisi 2024-25'te soruldu. Vaka hali kaldı.",
+"yil": [
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "A6",
+"ders": "Ağız ve Özefagus",
+"sl": [
+"agiz_39",
+"agiz_35"
+],
+"il": [
+"2fa6fd9390"
+],
+"q": "Günlerdir şiddetli kusan bir hastada hangi tablo beklenir?",
+"o": [
+"Metabolik alkaloz ve hipokalemi",
+"Solunumsal alkaloz ve hiperkalemi",
+"Metabolik asidoz ve hipokalemi",
+"Metabolik asidoz ve hiperkalemi",
+"Metabolik alkaloz ve hiperkalemi"
+],
+"a": 0,
+"e": "HCl kaybı <b>alkaloz ve hipokloremi</b> yapar. Sıvı kaybı aldosteronu artırır, böbrekten K⁺ atılır: <b>hipokalemi</b>.",
+"n": "Kusmanın mekaniği 2024-25'te soruldu. Sonucu sorulmadı.",
+"yil": [
+"2024-25"
+]
+},
+{
+"id": "M1",
+"ders": "Mide",
+"sl": [
+"mide_10"
+],
+"il": [
+"0c7fe4b949"
+],
+"q": "Yutma sırasında mide fundusunun gevşemesini (reseptif relaksasyon) hangisi sağlar?",
+"o": [
+"Vagus aracılığıyla P maddesi salınması",
+"Antrumdan gastrin salınması",
+"Sempatik yolla asetilkolin salınması",
+"Duodenumdan motilin salınması",
+"Vagus aracılığıyla NO ve VIP salınması"
+],
+"a": 4,
+"e": "Vago-vagal reflekstir. Gevşeten transmiterler yine <b>NO ve VIP</b>.",
+"n": "Olayın adı iki yıl soruldu. Aracısı sorulmadı.",
+"yil": [
+"2021-22",
+"2023-24"
+]
+},
+{
+"id": "M2",
+"ders": "Mide",
+"sl": [
+"mide_16"
+],
+"il": [
+"f56cbb1ad7",
+"3492957dc0",
+"62e3438d7b",
+"26afac9eee"
+],
+"q": "Duodenuma geçen hangi besin içeriği mide boşalmasını en güçlü şekilde yavaşlatır?",
+"o": [
+"İzotonik tuzlu su",
+"Su",
+"Karbonhidratlar",
+"Peptidler",
+"Yağ sindirim ürünleri"
+],
+"a": 4,
+"e": "Yağ, <b>CCK</b> salgılatır: antrum yavaşlar, pilor kasılır.",
+"n": "Enterogastrik refleks 2022-23 ve 2024-25'te soruldu. En güçlü uyaran sorulmadı.",
+"yil": [
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "M3",
+"ders": "Mide",
+"sl": [
+"mide_23"
+],
+"il": [
+"ad19ce2672",
+"41583f6ec2"
+],
+"q": "Midedeki hücreler ve salgılarıyla ilgili hangi eşleştirme yanlıştır?",
+"o": [
+"ECL hücresi: histamin",
+"Esas (şef) hücre: intrinsik faktör",
+"D hücresi: somatostatin",
+"Pariyetal hücre: HCl",
+"G hücresi: gastrin"
+],
+"a": 1,
+"e": "İntrinsik faktör de HCl gibi <b>pariyetal</b> hücreden gelir. Şef hücre pepsinojen salgılar.",
+"n": "İntrinsik faktör 2022-23'te soruldu. Hücre eşleştirmesi 2023-24'te kullanılan bir kalıp.",
+"yil": [
+"2022-23",
+"2023-24"
+]
+},
+{
+"id": "M4",
+"ders": "Mide",
+"sl": [
+"mide_35"
+],
+"il": [
+"a9bf010474",
+"eb840ff9de"
+],
+"q": "Hangisi pariyetal hücrede cAMP'yi artırarak asit salgısını uyarır?",
+"o": [
+"Asetilkolin",
+"Prostaglandin E₂",
+"Gastrin",
+"Histamin",
+"Somatostatin"
+],
+"a": 3,
+"e": "Histamin H₂ üzerinden <b>cAMP ↑</b>. Asetilkolin (M₃) ve gastrin (CCK₂) <b>Ca²⁺ ↑</b>. Somatostatin ve PGE₂ cAMP'yi azaltır.",
+"n": "Ca²⁺ yolu iki yıl soruldu: cevap asetilkolin ve gastrindi. cAMP yolu kaldı.",
+"yil": [
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "M5",
+"ders": "Mide",
+"sl": [
+"mide_39"
+],
+"il": [
+"7a928cebff",
+"5a3bbf42ec"
+],
+"q": "Yemek sonrası mideden ayrılan venöz kanın daha alkali olmasının nedeni hangisidir?",
+"o": [
+"Bazolateral zardan kana HCO₃⁻ verilmesi",
+"Bazolateral zardan kana H⁺ verilmesi",
+"Apikal zardan lümene Cl⁻ geçmesi",
+"Apikal zardan hücreye K⁺ alınması",
+"Duodenumdan kana bikarbonat emilmesi"
+],
+"a": 0,
+"e": "Lümene giden her H⁺ için kana bir <b>HCO₃⁻</b> geçer (Cl⁻ ile değişerek). Buna alkali dalga denir.",
+"n": "Pariyetal hücrenin iyonları her yıl soruldu. Sonucu olan alkali dalga sorulmadı.",
+"yil": [
+"2021-22",
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "M6",
+"ders": "Mide",
+"sl": [
+"mide_39"
+],
+"il": [
+"5a3bbf42ec",
+"7a928cebff"
+],
+"q": "Omeprazol gibi proton pompa inhibitörleri pariyetal hücrede hangisini engeller?",
+"o": [
+"Apikal Cl⁻ kanalı",
+"Bazolateral Cl⁻-HCO₃⁻ değiştiricisi",
+"Apikal H⁺-K⁺-ATPaz",
+"H₂ histamin reseptörü",
+"Bazolateral Na⁺-K⁺-ATPaz"
+],
+"a": 2,
+"e": "Pompa <b>apikal</b> zardadır, H⁺'yı lümene atıp K⁺'u içeri alır. İlacın adı slaytta yok, pompa var.",
+"n": "Pariyetal hücrenin iyonları her yıl soruldu. Aynı şeklin ilaçla sorulan hali.",
+"yil": [
+"2021-22",
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "M7",
+"ders": "Mide",
+"sl": [
+"mide_52",
+"mide_51"
+],
+"il": [
+"ad19ce2672"
+],
+"q": "Otoimmün gastritle pariyetal hücreleri harap olan bir hastada hangi vitaminin emilimi bozulur?",
+"o": [
+"B₁",
+"C",
+"B₁₂",
+"D",
+"K"
+],
+"a": 2,
+"e": "Pariyetal hücre yoksa intrinsik faktör yoktur, <b>B₁₂</b> ileumda emilemez: pernisiyöz anemi.",
+"n": "İntrinsik faktör 2022-23'te doğrudan soruldu. Bu, vaka hali.",
+"yil": [
+"2022-23"
+]
+},
+{
+"id": "M8",
+"ders": "Mide",
+"sl": [
+"mide_28"
+],
+"il": [],
+"q": "Uzun süre aspirin kullanan bir kişide mide ülseri gelişmesinin temel nedeni hangisidir?",
+"o": [
+"Somatostatin salgısının artması",
+"Prostaglandin sentezinin azalması",
+"Histamin salgısının azalması",
+"Gastrin salgısının azalması",
+"Pepsinojen salgısının azalması"
+],
+"a": 1,
+"e": "PGE₂ mukusu, HCO₃⁻'ü ve kan akımını artırır, asidi azaltır. Aspirin <b>PGE₂'yi düşürür</b>, koruma kalkar.",
+"n": "Çıkmışta yok. Prostaglandin yalnız şık olarak geçti; kliniği en belli konulardan biri.",
+"yil": []
+},
+{
+"id": "M9",
+"ders": "Mide",
+"sl": [
+"mide_44"
+],
+"il": [
+"d19df13217",
+"f5d173ef79"
+],
+"q": "Yemeği görmek ve koklamakla başlayan mide asit salgısı hangi faza aittir ve hangi yolla olur?",
+"o": [
+"Gastrik faz, nervus vagus",
+"İntestinal faz, sekretin",
+"Sefalik faz, sempatik sinirler",
+"Gastrik faz, yerel refleksler",
+"Sefalik faz, nervus vagus"
+],
+"a": 4,
+"e": "Görme, koku, tat: <b>sefalik</b> faz, tamamen <b>vagus</b>. Mide gerilince gastrik faz başlar.",
+"n": "Gastrik faz 2021-22'de soruldu. Sefalik faz sorulmadı.",
+"yil": [
+"2021-22",
+"2022-23"
+]
+},
+{
+"id": "H1",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_15"
+],
+"il": [
+"43374e2b7d",
+"e5fafbcb31",
+"26afac9eee"
+],
+"q": "Kolesistokinin salgılanmasını en belirgin uyaran hangisidir?",
+"o": [
+"Yağ asitleri ve monogliseridler",
+"Fruktoz",
+"Bikarbonat",
+"Glukoz",
+"Su"
+],
+"a": 0,
+"e": "<b>Yağ</b> ve protein ürünleri CCK'yı uyarır. Glukozun etkisi çok azdır.",
+"n": "CCK üç yıl soruldu. 2024-25'te en az uyaran soruldu, bu tersi.",
+"yil": [
+"2021-22",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "H2",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_17",
+"horm_16"
+],
+"il": [
+"6591959faa",
+"26afac9eee"
+],
+"q": "Hangisi sekretinin etkilerinden biri değildir?",
+"o": [
+"Safraya HCO₃⁻ salgısını artırmak",
+"Mide boşalmasını yavaşlatmak",
+"Pankreastan HCO₃⁻ salgısını artırmak",
+"Safra kesesini kasmak",
+"Mide asit salgısını azaltmak"
+],
+"a": 3,
+"e": "Safra kesesini kasan <b>CCK</b>'dır. Sekretin HCO₃⁻ ve su salgılatır.",
+"n": "Sekretinin uyaranı 2022-23'te soruldu. Etkileri sorulmadı.",
+"yil": [
+"2022-23",
+"2023-24"
+]
+},
+{
+"id": "H3",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_23"
+],
+"il": [
+"04f02b0ad5",
+"dec9cdeef5",
+"abe185efd1"
+],
+"q": "Hangisi GLP-1'in etkilerinden biri değildir?",
+"o": [
+"İnsülin salgısını artırmak",
+"İştahı azaltmak",
+"Glukagon salgısını artırmak",
+"Mide boşalmasını yavaşlatmak",
+"Yemek sonrası kan glukozunu düşürmek"
+],
+"a": 2,
+"e": "GLP-1 glukagonu <b>azaltır</b>. Zaten amacı glukozu düşürmek.",
+"n": "İnkretinler her yıl soruldu. Glukagon etkisi sorulmadı.",
+"yil": [
+"2021-22",
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "H4",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_25"
+],
+"il": [
+"04f02b0ad5",
+"dec9cdeef5",
+"abe185efd1"
+],
+"q": "Tip 2 diyabette kullanılan DPP-4 inhibitörleri hangi yolla etki eder?",
+"o": [
+"GLP-1 ve GIP'in yıkımını azaltarak",
+"GLP-1 ve GIP'in yıkımını artırarak",
+"Glukagon salgısını artırarak",
+"Glukoz emilimini artırarak",
+"GLP-1 reseptörünü engelleyerek"
+],
+"a": 0,
+"e": "DPP-4 inkretinleri yıkar. Enzim durunca <b>inkretin uzun kalır</b>, insülin artar.",
+"n": "İnkretinler her yıl soruldu. Slaytta ilacı da anlatılıyor.",
+"yil": [
+"2021-22",
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "H5",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_12"
+],
+"il": [
+"877906a04b",
+"3434217925",
+"2bc714af5e",
+"295b1169e3"
+],
+"q": "Hangisi gastrin salgısını azaltır?",
+"o": [
+"Midenin gerilmesi",
+"Antrum pH'ının düşmesi",
+"Vagal uyarı",
+"Amino asitler",
+"Kan kalsiyumunun yükselmesi"
+],
+"a": 1,
+"e": "Asit artınca <b>somatostatin</b> gelir, gastrin durur. Diğer dördü gastrini artırır.",
+"n": "Gastrin 2024-25'te birkaç kez soruldu, azaltan soru bozuk kaydedilmiş.",
+"yil": [
+"2024-25"
+]
+},
+{
+"id": "H6",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_14"
+],
+"il": [
+"f5d173ef79",
+"a538e3d3ef"
+],
+"q": "Atropin verildikten sonra vagus uyarılırsa asit salgısı azalır ama tamamen durmaz. Bunun nedeni hangisidir?",
+"o": [
+"Sekretinin pariyetal hücreyi uyarması",
+"Atropinin histamin salgılatması",
+"Asetilkolinin M₃ reseptörünü uyarması",
+"Somatostatin salgısının artması",
+"GRP'nin gastrin salgılatmaya devam etmesi"
+],
+"a": 4,
+"e": "Atropin yalnız <b>asetilkolini</b> keser. Vagus → <b>GRP</b> → gastrin → histamin yolu açık kalır.",
+"n": "Vagusun iki yolu iki yıl üst üste soruldu. Atropin sorulmadı.",
+"yil": [
+"2022-23",
+"2023-24"
+]
+},
+{
+"id": "H7",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_04"
+],
+"il": [
+"41583f6ec2",
+"dec9cdeef5",
+"04f02b0ad5"
+],
+"q": "Gastrointestinal hormonlar ve salgılandıkları hücrelerle ilgili hangi eşleştirme yanlıştır?",
+"o": [
+"Motilin: M hücresi",
+"Gastrin: G hücresi",
+"Kolesistokinin: I hücresi",
+"GIP: L hücresi",
+"Sekretin: S hücresi"
+],
+"a": 3,
+"e": "GIP <b>K</b> hücresinden gelir. L hücresi GLP-1 ve peptid YY salgılar.",
+"n": "Hücre eşleştirme kalıbı 2023-24'te kullanıldı. Hormonlarla sorulmadı.",
+"yil": [
+"2021-22",
+"2022-23",
+"2023-24"
+]
+},
+{
+"id": "H8",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_32",
+"horm_13"
+],
+"il": [
+"877906a04b",
+"63a8994a67",
+"a9bf010474"
+],
+"q": "Mide lümeni asitleşince D hücresinden salgılanıp G hücresini parakrin yolla baskılayan madde hangisidir?",
+"o": [
+"Gastrin salgılatıcı peptid",
+"Gastrin",
+"Somatostatin",
+"Histamin",
+"Sekretin"
+],
+"a": 2,
+"e": "<b>Somatostatin</b> komşu hücreye etki eder (parakrin). Sekretin de gastrini azaltır ama S hücresinden gelir ve kanla taşınır.",
+"n": "Somatostatinin parakrin etkisi pankreas üzerinden soruldu. Mide hali kaldı.",
+"yil": [
+"2022-23",
+"2023-24",
+"2024-25"
+]
+},
+{
+"id": "H9",
+"ders": "GİS Hormonları",
+"sl": [
+"horm_33"
+],
+"il": [
+"c828fe2f70",
+"95ba87b6b6",
+"a2347e5d08"
+],
+"q": "Ghrelin ile ilgili hangisi yanlıştır?",
+"o": [
+"Mide fundusundan salgılanır",
+"İştahı artırır",
+"Büyüme hormonu salgısını artırır",
+"Yemekten sonra düzeyi artar",
+"NPY/AgRP nöronlarını uyarır"
+],
+"a": 3,
+"e": "Ghrelin <b>açlıkta</b> artar, yemekle düşer. Leptin ve peptid YY ise tokluk tarafındadır.",
+"n": "İştah hormonları 2021-22 ve 2024-25'te soruldu. Ghrelinin özellikleri sorulmadı.",
+"yil": [
+"2021-22",
+"2024-25"
+]
+}
+]
